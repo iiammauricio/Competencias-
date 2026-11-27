@@ -1,0 +1,3680 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Introducción a la ofimática, el mantenimiento de computadores, los requisitos de infraestructura y la configuración de equipos.">
+    <title>Competencias en tecnología</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fondo: #f3f1f2;
+            --texto: #29262a;
+            --acento: #df3f4b;
+            --acento-oscuro: #a92432;
+            --suave: #f9e8ea;
+            --borde: #e2d9dc;
+            --superficie: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--fondo);
+            color: var(--texto);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.65;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        input,
+        textarea,
+        select,
+        [contenteditable="true"] {
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        body.tema-oscuro {
+            color-scheme: dark;
+            --fondo: #151417;
+            --texto: #f2edef;
+            --acento: #ff626c;
+            --acento-oscuro: #ff7b83;
+            --suave: #2a2225;
+            --borde: #494044;
+            --superficie: #211d20;
+        }
+
+        header {
+            position: relative;
+            width: min(calc(100% - 48px), 1180px);
+            min-height: 500px;
+            margin: 24px auto 36px;
+            padding: 118px 44px 48px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            background:
+                radial-gradient(circle at 76% 45%, rgba(213, 45, 59, 0.48) 0 19%, transparent 19.5%),
+                linear-gradient(112deg, #151619 0%, #21181b 62%, #2d171c 100%);
+            color: white;
+            box-shadow: 0 24px 70px rgba(25, 12, 16, 0.24);
+        }
+
+        .hero-contenido {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+            align-items: center;
+            gap: 32px;
+            width: min(100%, 1040px);
+            margin: auto;
+        }
+
+        .hero-texto {
+            text-align: left;
+        }
+
+        .hero-ilustracion {
+            display: block;
+            width: min(100%, 450px);
+            height: auto;
+            margin: auto;
+        }
+
+        header .etiqueta {
+            margin: 0 0 8px;
+            color: #ff727a;
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 16px;
+            max-width: 620px;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 800;
+            letter-spacing: -0.055em;
+            line-height: 0.98;
+            text-transform: uppercase;
+        }
+
+        .hero-texto h1 {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .hero-texto p {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        header p {
+            max-width: 680px;
+            margin: 0 auto;
+            color: #d8d0d2;
+            font-size: 1.08rem;
+        }
+
+        header > nav {
+            position: absolute;
+            top: 16px;
+            left: 50%;
+            z-index: 3;
+            width: min(calc(100% - 40px), 1100px);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 0;
+            transform: translateX(-50%);
+            background: transparent;
+            border: 0;
+        }
+
+        .controles-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .fecha-hora {
+            color: rgba(255, 255, 255, 0.86);
+            font-size: 0.82rem;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .contador-visitantes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px 16px;
+            margin: 22px auto 0;
+            color: #e9e3e5;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .contador-visitantes strong {
+            color: #ffabb0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .estado-contador {
+            flex-basis: 100%;
+            margin: 0;
+            color: #c9bec1;
+            font-size: 0.78rem;
+        }
+
+        header > nav .menu summary,
+        header > nav .control-tema {
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+        }
+
+        header > nav .menu summary:hover,
+        header > nav .control-tema:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .menu {
+            position: relative;
+        }
+
+        .menu summary {
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: var(--acento-oscuro);
+            color: var(--superficie);
+            cursor: pointer;
+            font-size: 0.92rem;
+            font-weight: bold;
+        }
+
+        .opciones {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 50%;
+            display: grid;
+            min-width: 250px;
+            padding: 8px;
+            transform: translateX(-50%);
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            background: var(--superficie);
+            box-shadow: 0 8px 20px rgba(24, 49, 45, 0.14);
+        }
+
+        .opciones a {
+            padding: 10px 12px;
+            border-radius: 7px;
+            color: var(--texto);
+            font-size: 0.92rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .opciones a:hover,
+        .opciones a:focus-visible,
+        .opciones a[aria-current="page"] {
+            background: var(--suave);
+            outline: none;
+        }
+
+        .opciones a[hidden] {
+            display: none;
+        }
+
+        .control-tema {
+            padding: 8px 14px;
+            border: 1px solid var(--borde);
+            border-radius: 20px;
+            background: var(--superficie);
+            color: var(--texto);
+            cursor: pointer;
+            font: inherit;
+            font-size: 0.92rem;
+            font-weight: bold;
+        }
+
+        .control-tema:hover,
+        .control-tema:focus-visible {
+            background: var(--suave);
+            outline: 2px solid var(--acento);
+            outline-offset: 2px;
+        }
+
+        main {
+            width: min(100% - 32px, 1000px);
+            margin: 38px auto;
+        }
+
+        .pagina {
+            display: none;
+        }
+
+        .pagina.activa {
+            display: block;
+        }
+
+        .pagina .temas {
+            grid-template-columns: minmax(0, 1fr);
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .busqueda {
+            max-width: 680px;
+            margin: 0 auto 12px;
+        }
+
+        .busqueda label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--acento-oscuro);
+            font-weight: bold;
+        }
+
+        .busqueda input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--borde);
+            border-radius: 9px;
+            background: var(--superficie);
+            color: var(--texto);
+            font: inherit;
+        }
+
+        .busqueda input:focus-visible {
+            outline: 3px solid #ef9ca2;
+            outline-offset: 2px;
+        }
+
+        .aplicaciones-office {
+            margin: 22px 0;
+        }
+
+        .pestanas-office {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 12px 0 0;
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .pestana-office {
+            padding: 8px 12px;
+            border: 1px solid var(--borde);
+            border-bottom: 0;
+            border-radius: 8px 8px 0 0;
+            background: var(--suave);
+            color: var(--texto);
+            font: inherit;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .pestana-office[aria-selected="true"] {
+            background: var(--acento-oscuro);
+            color: #ffffff;
+        }
+
+        .pestana-office:focus-visible {
+            outline: 3px solid #ef9ca2;
+            outline-offset: 2px;
+        }
+
+        .panel-aplicacion {
+            padding: 16px;
+            border: 1px solid var(--borde);
+            border-top: 0;
+            border-radius: 0 0 10px 10px;
+            background: var(--superficie);
+        }
+
+        .panel-aplicacion[hidden] {
+            display: none;
+        }
+
+        .panel-aplicacion h3:first-child {
+            margin-top: 0;
+            color: var(--acento-oscuro);
+        }
+
+        .estado-busqueda {
+            min-height: 1.65em;
+            margin: 0 auto 18px;
+            color: var(--texto);
+            text-align: center;
+        }
+
+        .introduccion {
+            margin: 0 auto 28px;
+            max-width: 760px;
+            text-align: center;
+        }
+
+        .tarjetas-inicio {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            max-width: 880px;
+            margin: 30px auto;
+        }
+
+        .tarjeta-tema {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 18px;
+            border: 1px solid var(--borde);
+            border-radius: 14px;
+            background: var(--superficie);
+            box-shadow: 0 5px 18px rgba(24, 49, 45, 0.05);
+            color: var(--texto);
+            text-decoration: none;
+        }
+
+        .tarjeta-tema:hover,
+        .tarjeta-tema:focus-visible {
+            border-color: var(--acento);
+            outline: 2px solid var(--acento);
+            outline-offset: 2px;
+        }
+
+        .tarjeta-icono {
+            flex: 0 0 44px;
+            width: 44px;
+            height: 44px;
+            padding: 9px;
+            border-radius: 12px;
+            background: var(--suave);
+            color: var(--acento-oscuro);
+        }
+
+        .tarjeta-tema h3 {
+            margin: 0 0 4px;
+            color: var(--acento-oscuro);
+            font-size: 1rem;
+        }
+
+        .tarjeta-tema p {
+            margin: 0;
+            font-size: 0.92rem;
+        }
+
+        .temas {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        article {
+            padding: 25px;
+            background: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(24, 49, 45, 0.05);
+            scroll-margin-top: 85px;
+        }
+
+        .numero {
+            display: inline-grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--suave);
+            color: var(--acento-oscuro);
+            font-weight: bold;
+        }
+
+        h2 {
+            margin: 14px 0 8px;
+            color: var(--acento-oscuro);
+            font-size: 1.35rem;
+        }
+
+        article p {
+            margin: 0 0 12px;
+        }
+
+        article h3 {
+            margin: 16px 0 6px;
+            font-size: 1rem;
+        }
+
+        ul {
+            margin: 6px 0 0;
+            padding-left: 21px;
+        }
+
+        .tabla-scroll {
+            overflow-x: auto;
+            margin-top: 12px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 520px;
+            border-collapse: collapse;
+            background: var(--superficie);
+        }
+
+        th,
+        td {
+            padding: 10px 12px;
+            border: 1px solid var(--borde);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--suave);
+            color: var(--acento-oscuro);
+        }
+
+        li + li {
+            margin-top: 4px;
+        }
+
+        .conclusion {
+            margin-top: 24px;
+            padding: 22px 24px;
+            border-left: 4px solid var(--acento);
+            border-radius: 8px;
+            background: var(--suave);
+        }
+
+        .conclusion h2 {
+            margin-top: 0;
+        }
+
+        .diagrama {
+            margin: 22px 0;
+            padding: 18px;
+            border: 1px solid var(--borde);
+            border-radius: 14px;
+            background: var(--suave);
+        }
+
+        .diagrama svg {
+            display: block;
+            width: min(100%, 620px);
+            height: auto;
+            margin: auto;
+            border-radius: 10px;
+            background: #faedef;
+        }
+
+        .diagrama figcaption {
+            margin-top: 10px;
+            color: var(--texto);
+            font-size: 0.92rem;
+            text-align: center;
+        }
+
+        .rompecabezas-red {
+            margin: 22px 0;
+            padding: 18px;
+            border: 1px solid var(--borde);
+            border-radius: 14px;
+            background: var(--suave);
+        }
+
+        .rompecabezas-red h3 {
+            margin: 0 0 8px;
+            color: var(--acento-oscuro);
+        }
+
+        .tablero-red {
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            grid-template-areas:
+                ". . computador"
+                "internet router impresora"
+                ". . portatil";
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-rows: repeat(3, minmax(84px, auto));
+            gap: 12px;
+            margin: 18px 0;
+            padding: 18px;
+            overflow: hidden;
+            border-radius: 12px;
+            background: var(--superficie);
+        }
+
+        .conexiones-red {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .zona-rompecabezas {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 10px;
+            border: 2px dashed var(--acento);
+            border-radius: 12px;
+            background: var(--superficie);
+            color: var(--texto);
+            font: inherit;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .zona-rompecabezas:hover,
+        .zona-rompecabezas:focus-visible,
+        .zona-rompecabezas.arrastre-activo {
+            outline: 3px solid var(--acento);
+            outline-offset: 2px;
+        }
+
+        .zona-rompecabezas.ocupada {
+            border-style: solid;
+            background: var(--suave);
+        }
+
+        .zona-rompecabezas.pieza-seleccionada {
+            outline: 3px solid var(--acento);
+            outline-offset: 3px;
+        }
+
+        .zona-rompecabezas.evaluada-correcta {
+            border-color: #347a43;
+            box-shadow: inset 0 0 0 1px #347a43;
+        }
+
+        .zona-rompecabezas.evaluada-incorrecta {
+            border-color: var(--acento-oscuro);
+            box-shadow: inset 0 0 0 1px var(--acento-oscuro);
+        }
+
+        .zona-rompecabezas[data-zona="internet"] {
+            grid-area: internet;
+        }
+
+        .zona-rompecabezas[data-zona="router"] {
+            grid-area: router;
+        }
+
+        .zona-rompecabezas[data-zona="computador"] {
+            grid-area: computador;
+        }
+
+        .zona-rompecabezas[data-zona="impresora"] {
+            grid-area: impresora;
+        }
+
+        .zona-rompecabezas[data-zona="portatil"] {
+            grid-area: portatil;
+        }
+
+        .etiqueta-zona {
+            color: var(--acento-oscuro);
+            font-weight: bold;
+        }
+
+        .ocupacion-zona {
+            font-size: 0.88rem;
+        }
+
+        .bandeja-piezas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 12px 0 18px;
+        }
+
+        .pieza-rompecabezas {
+            padding: 10px 14px;
+            border: 1px solid var(--borde);
+            border-radius: 9px;
+            background: var(--superficie);
+            color: var(--texto);
+            font: inherit;
+            font-weight: bold;
+            cursor: grab;
+        }
+
+        .pieza-rompecabezas[aria-pressed="true"] {
+            border-color: var(--acento-oscuro);
+            background: var(--acento-oscuro);
+            color: #ffffff;
+        }
+
+        .pieza-rompecabezas[hidden] {
+            display: none;
+        }
+
+        .pieza-rompecabezas:focus-visible,
+        .acciones-rompecabezas button:focus-visible {
+            outline: 3px solid var(--acento);
+            outline-offset: 2px;
+        }
+
+        .info-rompecabezas {
+            min-height: 3em;
+            margin: 12px 0;
+            padding: 12px;
+            border-left: 4px solid var(--acento);
+            border-radius: 6px;
+            background: var(--superficie);
+        }
+
+        .acciones-rompecabezas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .acciones-rompecabezas button {
+            padding: 9px 14px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--acento-oscuro);
+            color: #ffffff;
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .resultado-rompecabezas {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 8px;
+            background: var(--superficie);
+        }
+
+        .resultado-rompecabezas:empty {
+            display: none;
+        }
+
+        .detalle-evaluacion li + li {
+            margin-top: 8px;
+        }
+
+        .explorador-equipos {
+            margin: 22px 0;
+            padding: 18px;
+            border: 1px solid var(--borde);
+            border-radius: 14px;
+            background: var(--suave);
+        }
+
+        .explorador-equipos h3 {
+            margin: 0 0 8px;
+            color: var(--acento-oscuro);
+        }
+
+        .laboratorio-simuladores,
+        .casilla-opiniones {
+            margin: 22px 0;
+            padding: 18px;
+            border: 1px solid var(--borde);
+            border-radius: 14px;
+            background: var(--suave);
+        }
+
+        .casilla-opiniones {
+            width: min(100% - 32px, 1000px);
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        .laboratorio-simuladores h3,
+        .casilla-opiniones h2 {
+            margin: 0 0 8px;
+            color: var(--acento-oscuro);
+        }
+
+        .laboratorio-simuladores {
+            max-width: none;
+            margin: 0 auto;
+            padding: clamp(18px, 3vw, 32px);
+            border-color: #314553;
+            background: #101a23;
+            color: #e8f0f4;
+            box-shadow: 0 18px 48px rgba(8, 18, 27, 0.18);
+        }
+
+        .pagina-simuladores .temas {
+            grid-template-columns: 1fr;
+        }
+
+        .pagina-simuladores article {
+            max-width: 1220px;
+            margin: 0 auto;
+        }
+
+        .simulador-integrado {
+            width: 100%;
+            margin: 18px 0;
+            overflow: hidden;
+            border: 1px solid var(--borde);
+            border-radius: 14px;
+            background: #140f11;
+            box-shadow: 0 18px 48px rgba(8, 18, 27, 0.18);
+        }
+
+        .simulador-integrado iframe {
+            display: block;
+            width: 100%;
+            height: 1390px;
+            border: 0;
+        }
+
+        .laboratorio-simuladores h3,
+        .laboratorio-simuladores h4 {
+            color: #f3f8fa;
+        }
+
+        .cabecera-laboratorio {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 18px;
+            margin-bottom: 8px;
+        }
+
+        .cabecera-laboratorio h3 {
+            margin: 0;
+            font-size: clamp(1.35rem, 3vw, 1.8rem);
+        }
+
+        .etiqueta-estacion {
+            margin: 0;
+            color: #76ddc4;
+            font-size: 0.76rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+        }
+
+        .introduccion-laboratorio {
+            max-width: 850px;
+            color: #c1d0d8;
+        }
+
+        .laboratorio-simuladores .pasos-simulador li {
+            min-height: 0;
+            border-color: #344956;
+            background: #182630;
+            color: #dce7ec;
+        }
+
+        .laboratorio-simuladores .pasos-simulador li::before {
+            background: #087c71;
+        }
+
+        .seleccion-equipo {
+            margin: 22px 0 14px;
+            padding: 16px;
+            border: 1px solid #344956;
+            border-radius: 12px;
+            background: #182630;
+        }
+
+        .seleccion-equipo h4,
+        .estante-piezas h4,
+        .area-montaje h4 {
+            margin: 0 0 8px;
+        }
+
+        .seleccion-equipo .selector-simulador {
+            margin-bottom: 0;
+        }
+
+        .laboratorio-simuladores .selector-simulador button,
+        .laboratorio-simuladores .modos-simulador button,
+        .laboratorio-simuladores .acciones-simulador button {
+            border-color: #435b68;
+            background: #21323d;
+            color: #edf5f8;
+        }
+
+        .laboratorio-simuladores .selector-simulador button[aria-pressed="true"],
+        .laboratorio-simuladores .modos-simulador button[aria-pressed="true"],
+        .laboratorio-simuladores .acciones-simulador button {
+            border-color: #1cae98;
+            background: #087c71;
+            color: #ffffff;
+        }
+
+        .estacion-ensamble {
+            display: grid;
+            grid-template-columns: minmax(245px, 0.78fr) minmax(0, 1.8fr);
+            align-items: start;
+            gap: 16px;
+        }
+
+        .consola-ensamble,
+        .area-montaje {
+            min-width: 0;
+            padding: 16px;
+            border: 1px solid #344956;
+            border-radius: 14px;
+            background: #182630;
+        }
+
+        .consola-ensamble > p,
+        .consola-ensamble > h4 {
+            margin-top: 0;
+        }
+
+        .consola-ensamble .modos-simulador {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+
+        .consola-ensamble .modos-simulador button {
+            text-align: left;
+        }
+
+        .laboratorio-simuladores .paso-guiado,
+        .laboratorio-simuladores .estado-simulador,
+        .laboratorio-simuladores .informacion-simulador {
+            border-left-color: #38c7ad;
+            background: #223540;
+            color: #e7f0f3;
+        }
+
+        .laboratorio-simuladores .nota-dimensional {
+            margin-bottom: 0;
+            border-left-color: #38c7ad;
+            background: #101a23;
+            color: #c1d0d8;
+        }
+
+        .estante-piezas {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #344956;
+        }
+
+        .estante-piezas h5 {
+            margin: 16px 0 8px;
+            color: #b8cbd3;
+        }
+
+        .laboratorio-simuladores .pieza-simulador {
+            border-color: #435b68;
+            background: #223540;
+            color: #e8f0f4;
+            box-shadow: 0 4px 0 #314753, 0 10px 16px rgba(0, 0, 0, 0.16);
+        }
+
+        .laboratorio-simuladores .pieza-simulador strong {
+            color: #76ddc4;
+        }
+
+        .laboratorio-simuladores .controles-perspectiva {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            border-color: #344956;
+            background: #101a23;
+            color: #dce7ec;
+        }
+
+        .laboratorio-simuladores input[type="range"],
+        .laboratorio-simuladores .progreso-guiado {
+            accent-color: #1cae98;
+        }
+
+        .laboratorio-simuladores .vista-simulador {
+            border-color: #344956;
+        }
+
+        .laboratorio-simuladores .control-perspectiva,
+        .laboratorio-simuladores .presets-perspectiva button {
+            border-color: #435b68;
+            background: #21323d;
+            color: #edf5f8;
+        }
+
+        .selector-simulador {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 14px 0;
+        }
+
+        .modos-simulador {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .selector-simulador button,
+        .modos-simulador button,
+        .acciones-simulador button,
+        .formulario-opiniones button {
+            padding: 9px 13px;
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            background: var(--superficie);
+            color: var(--texto);
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .selector-simulador button[aria-pressed="true"],
+        .modos-simulador button[aria-pressed="true"],
+        .acciones-simulador button,
+        .formulario-opiniones button {
+            border-color: var(--acento-oscuro);
+            background: var(--acento-oscuro);
+            color: #ffffff;
+        }
+
+        .selector-simulador button:focus-visible,
+        .modos-simulador button:focus-visible,
+        .acciones-simulador button:focus-visible,
+        .pieza-simulador:focus-visible,
+        .formulario-opiniones button:focus-visible,
+        .formulario-opiniones textarea:focus-visible {
+            outline: 3px solid var(--acento);
+            outline-offset: 2px;
+        }
+
+        .vista-simulador {
+            position: relative;
+            height: 455px;
+            margin: 14px 0;
+            overflow: hidden;
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            perspective: 1200px;
+            touch-action: none;
+            cursor: grab;
+            background:
+                radial-gradient(ellipse at 50% 55%, rgba(24, 174, 152, 0.18), transparent 60%),
+                linear-gradient(rgba(105, 154, 168, 0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(105, 154, 168, 0.12) 1px, transparent 1px),
+                #101a23;
+            background-size: auto, 28px 28px, 28px 28px, auto;
+            box-shadow: inset 0 0 0 1px var(--borde);
+        }
+
+        .vista-simulador:active {
+            cursor: grabbing;
+        }
+
+        .escena-rotativa {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        .contexto-equipo {
+            position: absolute;
+            top: 4px;
+            right: 0;
+            left: 0;
+            display: grid;
+            height: 48%;
+            place-items: center;
+            transform: translateZ(-35px);
+            transform-style: preserve-3d;
+        }
+
+        .ilustracion-simulador {
+            display: block;
+            width: min(85%, 360px);
+            height: 180px;
+            margin: auto;
+            filter: drop-shadow(14px 18px 10px rgba(41, 38, 42, 0.22));
+        }
+
+        .ilustracion-simulador[hidden] {
+            display: none;
+        }
+
+        .modelo-explotado .contexto-equipo {
+            opacity: 0.3;
+            filter: grayscale(0.7);
+        }
+
+        .escena-piezas {
+            position: absolute;
+            top: 42%;
+            right: 8px;
+            bottom: 8px;
+            left: 8px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+            align-content: center;
+            gap: 8px;
+            padding: 8px;
+            border: 1px solid rgba(138, 126, 131, 0.28);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .pieza-vista-3d {
+            display: grid;
+            min-width: 0;
+            min-height: 106px;
+            align-content: center;
+            justify-items: center;
+            padding: 8px 5px;
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            background: rgba(30, 48, 59, 0.94);
+            color: #edf5f8;
+            font: inherit;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 180ms ease, opacity 180ms ease, box-shadow 180ms ease;
+        }
+
+        .pieza-vista-3d:hover,
+        .pieza-vista-3d:focus-visible {
+            z-index: 1;
+            outline: 2px solid var(--acento);
+            outline-offset: 2px;
+            transform: scale(1.02);
+            box-shadow: 0 10px 22px rgba(41, 38, 42, 0.2);
+        }
+
+        .pieza-vista-3d[aria-pressed="false"] {
+            border-style: dashed;
+            transform: none;
+            box-shadow: 0 12px 18px rgba(41, 38, 42, 0.2);
+        }
+
+        .pieza-vista-3d strong {
+            display: block;
+            max-width: 100%;
+            margin-top: 7px;
+            font-size: 0.78rem;
+            line-height: 1.2;
+        }
+
+        .pieza-vista-3d small {
+            display: block;
+            margin-top: 3px;
+            font-size: 0.68rem;
+            line-height: 1.25;
+        }
+
+        .forma-pieza-3d {
+            position: relative;
+            display: block;
+            width: 48px;
+            height: 28px;
+            border: 1px solid hsl(var(--tono-pieza), 48%, 34%);
+            border-radius: 3px;
+            background: linear-gradient(145deg, hsl(var(--tono-pieza), 62%, 79%), hsl(var(--tono-pieza), 55%, 56%));
+            box-shadow: 7px 8px 0 hsl(var(--tono-pieza), 42%, 42%), 12px 14px 10px rgba(41, 38, 42, 0.16);
+            transform: rotateX(52deg) rotateZ(-28deg);
+            transform-style: preserve-3d;
+        }
+
+        .forma-pieza-3d::before,
+        .forma-pieza-3d::after {
+            position: absolute;
+            display: block;
+            content: "";
+        }
+
+        .forma-pieza-3d::before {
+            top: -9px;
+            left: 5px;
+            width: 48px;
+            height: 9px;
+            background: hsl(var(--tono-pieza), 68%, 86%);
+            transform: skewX(-38deg);
+            transform-origin: bottom;
+        }
+
+        .forma-pieza-3d::after {
+            top: 4px;
+            right: -9px;
+            width: 9px;
+            height: 28px;
+            background: hsl(var(--tono-pieza), 42%, 43%);
+            transform: skewY(-42deg);
+            transform-origin: left;
+        }
+
+        .controles-perspectiva {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 10px;
+            margin: 14px 0;
+            padding: 14px;
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            background: var(--superficie);
+        }
+
+        .control-angulo {
+            display: grid;
+            gap: 5px;
+            font-size: 0.86rem;
+            font-weight: bold;
+        }
+
+        .control-angulo input {
+            width: 100%;
+            accent-color: var(--acento-oscuro);
+        }
+
+        .presets-perspectiva {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            align-items: end;
+        }
+
+        .presets-perspectiva button,
+        .control-perspectiva {
+            padding: 8px 10px;
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            background: var(--suave);
+            color: var(--texto);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .controles-perspectiva button:focus-visible,
+        .pieza-vista-3d:focus-visible {
+            outline: 3px solid var(--acento);
+            outline-offset: 2px;
+        }
+
+        .ayuda-perspectiva {
+            margin: 8px 0;
+            color: #c1d0d8;
+            font-size: 0.88rem;
+        }
+
+        .nota-dimensional,
+        .paso-guiado {
+            margin: 12px 0;
+            padding: 12px;
+            border-left: 4px solid var(--acento);
+            border-radius: 6px;
+            background: var(--superficie);
+        }
+
+        .laboratorio-simuladores .nota-simulador {
+            color: #c1d0d8;
+        }
+
+        .progreso-guiado {
+            display: block;
+            width: 100%;
+            height: 12px;
+            margin: 10px 0;
+            accent-color: var(--acento-oscuro);
+        }
+
+        .progreso-guiado[hidden] {
+            display: none;
+        }
+
+        .acciones-simulador button:disabled {
+            cursor: not-allowed;
+            opacity: 0.55;
+        }
+
+        .piezas-simulador {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 10px;
+            margin: 12px 0;
+            perspective: 700px;
+        }
+
+        .pieza-simulador {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 12px;
+            border: 1px solid var(--borde);
+            border-radius: 9px;
+            background: var(--superficie);
+            color: var(--texto);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+            transform: rotateX(5deg) rotateY(-7deg);
+            transform-style: preserve-3d;
+            box-shadow: 0 5px 0 var(--borde), 0 10px 16px rgba(41, 38, 42, 0.1);
+            transition: transform 180ms ease, opacity 180ms ease, box-shadow 180ms ease;
+        }
+
+        .pieza-simulador:hover {
+            transform: rotateX(0) rotateY(0) translateY(-3px);
+            box-shadow: 0 7px 0 var(--borde), 0 14px 20px rgba(41, 38, 42, 0.14);
+        }
+
+        .pieza-simulador[aria-pressed="false"] {
+            border-style: dashed;
+            opacity: 0.75;
+            transform: rotateX(-3deg) rotateY(8deg) translateZ(14px);
+        }
+
+        .pieza-simulador strong {
+            color: var(--acento-oscuro);
+        }
+
+        .pieza-simulador span {
+            font-size: 0.86rem;
+        }
+
+        .estado-simulador,
+        .informacion-simulador,
+        .estado-opiniones {
+            min-height: 2.8em;
+            margin: 12px 0;
+            padding: 12px;
+            border-left: 4px solid var(--acento);
+            border-radius: 6px;
+            background: var(--superficie);
+        }
+
+        .acciones-simulador {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nota-simulador {
+            font-size: 0.9rem;
+        }
+
+        .pasos-simulador {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            margin: 16px 0;
+            padding: 0;
+            list-style: none;
+            counter-reset: paso;
+        }
+
+        .pasos-simulador li {
+            position: relative;
+            min-height: 76px;
+            padding: 14px 14px 14px 48px;
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            background: var(--superficie);
+            counter-increment: paso;
+        }
+
+        .pasos-simulador li::before {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: grid;
+            width: 26px;
+            height: 26px;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--acento-oscuro);
+            color: #ffffff;
+            content: counter(paso);
+            font-weight: bold;
+        }
+
+        .formulario-opiniones label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: bold;
+        }
+
+        .formulario-opiniones textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 12px;
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            background: var(--superficie);
+            color: var(--texto);
+            font: inherit;
+            resize: vertical;
+        }
+
+        .lista-opiniones {
+            display: grid;
+            gap: 10px;
+            margin: 14px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .lista-opiniones li {
+            padding: 12px;
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            background: var(--superficie);
+            overflow-wrap: anywhere;
+        }
+
+        .selector-equipos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 14px 0;
+        }
+
+        .selector-equipos button {
+            padding: 8px 12px;
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            background: var(--superficie);
+            color: var(--texto);
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .selector-equipos button[aria-pressed="true"] {
+            border-color: var(--acento-oscuro);
+            background: var(--acento-oscuro);
+            color: #ffffff;
+        }
+
+        .selector-equipos button:focus-visible,
+        .parte-interactiva:focus-visible {
+            outline: 3px solid var(--acento);
+            outline-offset: 3px;
+        }
+
+        .diagrama-equipo[hidden] {
+            display: none;
+        }
+
+        .parte-interactiva {
+            cursor: pointer;
+        }
+
+        .parte-interactiva circle {
+            fill: var(--acento-oscuro);
+            stroke: #ffffff;
+            stroke-width: 3;
+        }
+
+        .parte-interactiva text {
+            fill: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            text-anchor: middle;
+            dominant-baseline: central;
+            pointer-events: none;
+        }
+
+        .parte-interactiva:hover circle {
+            fill: var(--acento);
+        }
+
+        .detalle-parte {
+            min-height: 3.2em;
+            margin: 12px 0 0;
+            padding: 12px;
+            border-left: 4px solid var(--acento);
+            border-radius: 6px;
+            background: var(--superficie);
+        }
+
+        .pregunta-quiz + .pregunta-quiz {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid var(--borde);
+        }
+
+        .quiz {
+            margin-top: 24px;
+            padding: 20px;
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            background: var(--suave);
+        }
+
+        .quiz h3 {
+            margin: 0 0 12px;
+            color: var(--acento-oscuro);
+        }
+
+        .quiz fieldset {
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+
+        .quiz legend {
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .quiz label {
+            display: block;
+            margin: 7px 0;
+            cursor: pointer;
+        }
+
+        .quiz input {
+            margin-right: 7px;
+            accent-color: var(--acento);
+        }
+
+        .quiz button,
+        .navegacion-tema a {
+            display: inline-block;
+            padding: 9px 14px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--acento-oscuro);
+            color: var(--superficie);
+            font: inherit;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .quiz button:hover,
+        .navegacion-tema a:hover {
+            filter: brightness(1.12);
+        }
+
+        .quiz button + button {
+            margin-left: 8px;
+        }
+
+        .resultado-quiz {
+            min-height: 1.6em;
+            margin: 10px 0 0;
+            font-weight: bold;
+        }
+
+        .navegacion-tema {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            max-width: 860px;
+            margin: 18px auto 0;
+        }
+
+        .navegacion-tema a.inicio-link {
+            background: var(--suave);
+            color: var(--acento-oscuro);
+        }
+
+        .laboratorio-simuladores {
+            --estacion-fondo: #0c131a;
+            --estacion-panel: #131f29;
+            --estacion-borde: #2a3d4b;
+            --estacion-texto: #e7f0f4;
+            --estacion-acento: #3bd6b2;
+            border-color: var(--estacion-borde);
+            background:
+                linear-gradient(135deg, rgba(42, 214, 178, 0.06), transparent 34%),
+                var(--estacion-fondo);
+            box-shadow: 0 24px 70px rgba(4, 12, 18, 0.28);
+        }
+
+        .cabecera-laboratorio {
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--estacion-borde);
+        }
+
+        .cabecera-laboratorio h3 {
+            font-size: clamp(1.55rem, 3vw, 2rem);
+            letter-spacing: -0.035em;
+        }
+
+        .etiqueta-estacion {
+            padding: 6px 10px;
+            border: 1px solid rgba(59, 214, 178, 0.3);
+            border-radius: 999px;
+            background: rgba(59, 214, 178, 0.08);
+            color: var(--estacion-acento);
+            font-size: 0.68rem;
+        }
+
+        .introduccion-laboratorio {
+            color: #aabac4;
+        }
+
+        .laboratorio-simuladores .pasos-simulador {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin: 18px 0;
+        }
+
+        .laboratorio-simuladores .pasos-simulador li {
+            min-height: 52px;
+            padding: 12px 12px 12px 42px;
+            border-color: var(--estacion-borde);
+            background: var(--estacion-panel);
+            color: #c5d2d9;
+            font-size: 0.86rem;
+        }
+
+        .laboratorio-simuladores .pasos-simulador li::before {
+            top: 10px;
+            left: 10px;
+            width: 23px;
+            height: 23px;
+            background: #147c6b;
+            color: #d7fff5;
+        }
+
+        .seleccion-equipo {
+            margin: 0 0 16px;
+            padding: 14px 16px;
+            border-color: var(--estacion-borde);
+            background: var(--estacion-panel);
+        }
+
+        .seleccion-equipo h4,
+        .estante-piezas h4,
+        .area-montaje h4 {
+            font-size: 0.95rem;
+            letter-spacing: 0.01em;
+        }
+
+        .laboratorio-simuladores .selector-simulador {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin: 10px 0;
+        }
+
+        .laboratorio-simuladores .selector-simulador button {
+            display: flex;
+            min-height: 76px;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 6px;
+            border-color: #314654;
+            border-radius: 10px;
+            background: linear-gradient(145deg, #1a2a35, #14212a);
+            color: #d3e0e6;
+            text-align: left;
+            transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+        }
+
+        .laboratorio-simuladores .selector-simulador button:hover {
+            border-color: #628091;
+            transform: translateY(-2px);
+        }
+
+        .laboratorio-simuladores .selector-simulador button::before {
+            display: block;
+            width: 22px;
+            height: 16px;
+            border: 2px solid #89a0ad;
+            border-radius: 3px;
+            content: "";
+        }
+
+        .laboratorio-simuladores .selector-simulador button[data-equipo-simulador="escritorio"]::before {
+            box-shadow: 0 5px 0 -2px #89a0ad;
+        }
+
+        .laboratorio-simuladores .selector-simulador button[data-equipo-simulador="portatil"]::before {
+            width: 24px;
+            height: 14px;
+            border-bottom-width: 4px;
+            transform: perspective(20px) rotateX(-8deg);
+        }
+
+        .laboratorio-simuladores .selector-simulador button[data-equipo-simulador="impresora"]::before {
+            height: 13px;
+            border-radius: 4px;
+            box-shadow: 0 5px 0 -2px #89a0ad;
+        }
+
+        .laboratorio-simuladores .selector-simulador button[aria-pressed="true"] {
+            border-color: var(--estacion-acento);
+            background: linear-gradient(145deg, rgba(34, 157, 132, 0.34), rgba(20, 86, 81, 0.3));
+            color: #f1fffb;
+            box-shadow: inset 0 0 0 1px rgba(59, 214, 178, 0.16);
+        }
+
+        .laboratorio-simuladores .selector-simulador button[aria-pressed="true"]::before {
+            border-color: var(--estacion-acento);
+        }
+
+        .laboratorio-simuladores .nota-dimensional {
+            border-left-color: var(--estacion-acento);
+            background: var(--estacion-fondo);
+            color: #9fb0bb;
+            font-size: 0.82rem;
+        }
+
+        .estacion-ensamble {
+            grid-template-columns: minmax(235px, 0.68fr) minmax(0, 2fr);
+            gap: 14px;
+        }
+
+        .consola-ensamble,
+        .area-montaje {
+            border-color: var(--estacion-borde);
+            border-radius: 12px;
+            background: var(--estacion-panel);
+        }
+
+        .consola-ensamble {
+            padding: 16px 14px;
+        }
+
+        .laboratorio-simuladores .modos-simulador {
+            gap: 7px;
+        }
+
+        .laboratorio-simuladores .modos-simulador button {
+            min-height: 42px;
+            border-color: #314654;
+            border-radius: 8px;
+            background: #192832;
+            color: #cbd9df;
+            font-size: 0.86rem;
+        }
+
+        .laboratorio-simuladores .modos-simulador button[aria-pressed="true"] {
+            border-color: var(--estacion-acento);
+            background: #14594f;
+            color: #edfffa;
+        }
+
+        .laboratorio-simuladores .paso-guiado,
+        .laboratorio-simuladores .estado-simulador,
+        .laboratorio-simuladores .informacion-simulador {
+            border: 1px solid var(--estacion-borde);
+            border-left: 3px solid var(--estacion-acento);
+            border-radius: 8px;
+            background: #0e1820;
+            color: var(--estacion-texto);
+            font-size: 0.86rem;
+        }
+
+        .estante-piezas {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top-color: var(--estacion-borde);
+        }
+
+        .estante-piezas h5 {
+            margin: 12px 0 7px;
+            color: #91a5b1;
+            font-size: 0.74rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .laboratorio-simuladores .piezas-simulador {
+            grid-template-columns: 1fr;
+            gap: 7px;
+            margin: 8px 0;
+        }
+
+        .laboratorio-simuladores .pieza-simulador {
+            padding: 9px 10px;
+            border-color: #2b3f4b;
+            border-radius: 8px;
+            background: #192832;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .laboratorio-simuladores .pieza-simulador:hover {
+            border-color: #617c8a;
+            background: #20343f;
+            box-shadow: none;
+            transform: translateX(2px);
+        }
+
+        .laboratorio-simuladores .pieza-simulador[aria-pressed="false"] {
+            border-style: dashed;
+            background: #111d26;
+            opacity: 0.82;
+            transform: none;
+        }
+
+        .area-montaje {
+            padding: 16px;
+            background:
+                radial-gradient(ellipse at 50% 12%, rgba(35, 162, 139, 0.08), transparent 45%),
+                var(--estacion-panel);
+        }
+
+        .cabecera-escena {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 14px;
+            margin-bottom: 12px;
+        }
+
+        .cabecera-escena h4 {
+            margin: 0;
+        }
+
+        .cabecera-escena p {
+            margin: 0 0 3px;
+            color: #7f96a3;
+            font-size: 0.67rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+        }
+
+        .estado-estacion {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 9px;
+            border: 1px solid #315148;
+            border-radius: 999px;
+            background: #122a26;
+            color: #84e6ce;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .estado-estacion::before {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #45e6b6;
+            box-shadow: 0 0 10px rgba(69, 230, 182, 0.7);
+            content: "";
+        }
+
+        .laboratorio-simuladores .controles-perspectiva {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px 12px;
+            margin: 0 0 12px;
+            padding: 12px;
+            border-color: var(--estacion-borde);
+            border-radius: 9px;
+            background: #0e1820;
+        }
+
+        .laboratorio-simuladores .control-angulo {
+            color: #9fb1bb;
+            font-size: 0.72rem;
+        }
+
+        .laboratorio-simuladores .presets-perspectiva {
+            grid-column: 1 / -1;
+        }
+
+        .laboratorio-simuladores .control-perspectiva,
+        .laboratorio-simuladores .presets-perspectiva button {
+            padding: 6px 9px;
+            border-color: #314654;
+            border-radius: 7px;
+            background: #192832;
+            color: #d4e0e5;
+            font-size: 0.76rem;
+        }
+
+        .laboratorio-simuladores .vista-simulador {
+            height: 560px;
+            margin: 0 0 12px;
+            border-color: #304552;
+            border-radius: 12px;
+            background:
+                radial-gradient(ellipse at 50% 38%, rgba(56, 202, 169, 0.16), transparent 44%),
+                linear-gradient(rgba(99, 139, 153, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 139, 153, 0.07) 1px, transparent 1px),
+                #0a131a;
+            background-size: auto, 32px 32px, 32px 32px, auto;
+            box-shadow: inset 0 0 60px rgba(2, 8, 12, 0.4);
+        }
+
+        .laboratorio-simuladores .vista-simulador::before {
+            position: absolute;
+            top: 48%;
+            left: 50%;
+            width: min(54%, 340px);
+            aspect-ratio: 1;
+            transform: translate(-50%, -50%);
+            border: 1px solid rgba(81, 199, 171, 0.12);
+            border-radius: 50%;
+            box-shadow: 0 0 0 24px rgba(81, 199, 171, 0.025), 0 0 0 48px rgba(81, 199, 171, 0.02);
+            content: "";
+            pointer-events: none;
+        }
+
+        .laboratorio-simuladores .contexto-equipo {
+            top: 0;
+            height: 57%;
+            transform: translateZ(-25px);
+        }
+
+        .laboratorio-simuladores .ilustracion-simulador {
+            width: min(92%, 430px);
+            height: 235px;
+            filter: drop-shadow(0 26px 18px rgba(0, 0, 0, 0.38));
+        }
+
+        .laboratorio-simuladores .escena-piezas {
+            top: 57%;
+            right: 12px;
+            bottom: 12px;
+            left: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+            align-content: center;
+            gap: 7px;
+            padding: 8px;
+            border-color: rgba(65, 98, 111, 0.38);
+            background: rgba(10, 19, 26, 0.62);
+            backdrop-filter: blur(7px);
+        }
+
+        .laboratorio-simuladores .pieza-vista-3d {
+            min-height: 102px;
+            padding: 7px 4px;
+            border-color: #314753;
+            border-radius: 8px;
+            background: rgba(23, 37, 47, 0.96);
+            color: #dce8ed;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .laboratorio-simuladores .pieza-vista-3d:hover,
+        .laboratorio-simuladores .pieza-vista-3d:focus-visible {
+            outline-color: var(--estacion-acento);
+            background: #203540;
+            box-shadow: 0 0 0 1px rgba(59, 214, 178, 0.25), 0 8px 18px rgba(0, 0, 0, 0.28);
+        }
+
+        .laboratorio-simuladores .pieza-vista-3d[aria-pressed="false"] {
+            border-style: dashed;
+            background: rgba(13, 23, 30, 0.96);
+            opacity: 0.74;
+        }
+
+        .laboratorio-simuladores .ayuda-perspectiva {
+            color: #91a5b1;
+            font-size: 0.78rem;
+        }
+
+        .laboratorio-simuladores .acciones-simulador {
+            gap: 8px;
+        }
+
+        .laboratorio-simuladores .acciones-simulador button {
+            border-radius: 8px;
+            background: #192832;
+            color: #c7d6dd;
+            font-size: 0.8rem;
+        }
+
+        .laboratorio-simuladores .acciones-simulador button:not(:disabled):hover {
+            border-color: var(--estacion-acento);
+            color: #f1fffb;
+        }
+
+        .laboratorio-simuladores .acciones-simulador button:disabled {
+            border-color: #243641;
+            background: #111b22;
+            color: #74838c;
+        }
+
+        .laboratorio-simuladores .nota-simulador {
+            margin: 16px 0 0;
+            color: #8598a3;
+            font-size: 0.76rem;
+        }
+
+        footer {
+            padding: 22px 16px;
+            background: #171619;
+            color: #e9e3e5;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 680px) {
+            header {
+                width: calc(100% - 24px);
+                min-height: 0;
+                margin: 12px auto 28px;
+                padding: 112px 18px 40px;
+            }
+
+            .hero-contenido {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .hero-texto {
+                text-align: center;
+            }
+
+            .hero-texto h1 {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-texto p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-ilustracion {
+                width: min(78%, 300px);
+            }
+
+            .temas {
+                grid-template-columns: 1fr;
+            }
+
+            .tarjetas-inicio {
+                grid-template-columns: 1fr;
+            }
+
+            .estacion-ensamble {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .simulador-integrado iframe {
+                height: 1560px;
+            }
+
+            .laboratorio-simuladores .pasos-simulador {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .laboratorio-simuladores .selector-simulador {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .consola-ensamble .modos-simulador {
+                grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            }
+
+            .laboratorio-simuladores .controles-perspectiva {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .laboratorio-simuladores .vista-simulador {
+                height: 760px;
+            }
+
+            .laboratorio-simuladores .contexto-equipo {
+                height: 30%;
+            }
+
+            .laboratorio-simuladores .escena-piezas {
+                top: 33%;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 5px;
+                padding: 5px;
+            }
+
+            .laboratorio-simuladores .ilustracion-simulador {
+                width: min(94%, 360px);
+                height: 190px;
+            }
+
+            .laboratorio-simuladores .pieza-vista-3d {
+                min-height: 108px;
+                padding: 6px 3px;
+            }
+
+            .laboratorio-simuladores .pieza-vista-3d strong {
+                font-size: 0.7rem;
+            }
+
+            .laboratorio-simuladores .pieza-vista-3d small {
+                font-size: 0.62rem;
+            }
+
+            header > nav {
+                top: 12px;
+                width: calc(100% - 24px);
+                gap: 8px;
+            }
+
+            .controles-header {
+                gap: 8px;
+            }
+
+            .fecha-hora {
+                font-size: 0.72rem;
+            }
+
+            .contador-visitantes {
+                margin-top: 16px;
+                font-size: 0.82rem;
+            }
+
+            header > nav .menu summary,
+            header > nav .control-tema {
+                padding: 7px 10px;
+                font-size: 0.8rem;
+            }
+
+            .pestanas-office {
+                gap: 5px;
+            }
+
+            .pestana-office {
+                padding: 7px 9px;
+                font-size: 0.82rem;
+            }
+
+            .opciones {
+                left: 0;
+                transform: none;
+            }
+
+            .opciones a {
+                font-size: 0.85rem;
+            }
+
+            .tablero-red {
+                grid-template-areas:
+                    "internet router"
+                    "computador impresora"
+                    "portatil portatil";
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-rows: repeat(3, minmax(76px, auto));
+                padding: 12px;
+            }
+
+            .conexiones-red {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .ilustracion-simulador,
+            .pieza-simulador,
+            .pieza-vista-3d {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav aria-label="Navegación por temas">
+            <details class="menu">
+                <summary>Menú de temas</summary>
+                <div class="opciones">
+                    <a href="#inicio" data-pagina="inicio">Inicio</a>
+                    <a href="#ofimatica" data-pagina="ofimatica">Ofimática</a>
+                    <a href="#mantenimiento" data-pagina="mantenimiento">Mantenimiento de equipos</a>
+                    <a href="#infraestructura" data-pagina="infraestructura">Requisitos de infraestructura</a>
+                    <a href="#configuracion" data-pagina="configuracion">Configuración de equipos</a>
+                    <a href="#simuladores" data-pagina="simuladores">Simulador de ensamble</a>
+                </div>
+            </details>
+            <div class="controles-header">
+                <time class="fecha-hora" id="fecha-hora" aria-label="Fecha y hora local"></time>
+                <button class="control-tema" id="control-tema" type="button" aria-pressed="false">Activar modo oscuro</button>
+            </div>
+        </nav>
+        <div class="hero-contenido">
+            <div class="hero-texto">
+                <p class="etiqueta">Tecnología / Aprendizaje</p>
+                <h1>Competencias<br>digitales</h1>
+                <p>Ofimática, mantenimiento, infraestructura, configuración y ensamble interactivo de equipos.</p>
+            </div>
+            <svg class="hero-ilustracion" viewBox="0 0 460 340" role="img" aria-label="Ilustración original de un computador y circuitos tecnológicos">
+                <circle cx="244" cy="164" r="137" fill="#c62e3b" opacity=".86"/>
+                <circle cx="244" cy="164" r="112" fill="none" stroke="#f46a72" stroke-width="2" opacity=".65"/>
+                <path d="M53 69h40m-20-20v40M366 72h42m-21-21v42M59 260h42m-21-21v42M362 256h45m-22-22v44" stroke="#f7a0a5" stroke-width="2" opacity=".8"/>
+                <circle cx="73" cy="69" r="5" fill="#fff0f1"/>
+                <circle cx="386" cy="72" r="5" fill="#fff0f1"/>
+                <circle cx="80" cy="260" r="5" fill="#fff0f1"/>
+                <circle cx="385" cy="256" r="5" fill="#fff0f1"/>
+                <rect x="90" y="83" width="260" height="164" rx="13" fill="#18181c" stroke="#f4b0b4" stroke-width="3"/>
+                <rect x="104" y="97" width="232" height="136" rx="6" fill="#28272c"/>
+                <rect x="122" y="116" width="96" height="13" rx="6.5" fill="#f05a64"/>
+                <rect x="122" y="143" width="170" height="7" rx="3.5" fill="#e4c4c6" opacity=".82"/>
+                <rect x="122" y="160" width="147" height="7" rx="3.5" fill="#e4c4c6" opacity=".56"/>
+                <rect x="122" y="177" width="158" height="7" rx="3.5" fill="#e4c4c6" opacity=".4"/>
+                <circle cx="305" cy="202" r="13" fill="#e84954"/>
+                <path d="M196 247h48v24h-48z" fill="#17171a"/>
+                <path d="M170 273h100l17 12H153z" fill="#f5dadd"/>
+                <path d="M111 305h237" stroke="#f48b92" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+                <circle cx="130" cy="305" r="4" fill="#fff0f1"/>
+                <circle cx="329" cy="305" r="4" fill="#fff0f1"/>
+            </svg>
+        </div>
+        <div class="contador-visitantes" aria-label="Contador de visitantes">
+            <span><strong id="visitantes-conectados">—</strong> personas conectadas ahora</span>
+            <span aria-hidden="true">·</span>
+            <span><strong id="visitas-acumuladas">—</strong> visitas acumuladas</span>
+            <p class="estado-contador" id="estado-contador" role="status">El contador requiere configurar Firebase.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="pagina activa" id="inicio" aria-labelledby="titulo-inicio">
+            <h2 id="titulo-inicio">Bienvenido a la página de competencias tecnológicas</h2>
+            <p class="introduccion">
+                Explora los temas y el laboratorio seleccionando una tarjeta o usando el menú. Cada opción abre una sección independiente para que puedas concentrarte en el contenido que necesitas.
+            </p>
+
+            <div class="tarjetas-inicio" aria-label="Resumen de los temas">
+                <a class="tarjeta-tema" href="#ofimatica">
+                    <svg class="tarjeta-icono" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                        <path d="M14 3v5h5M9 12h7M9 16h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <div><h3>Ofimática</h3><p>Documentos, hojas de cálculo, presentaciones y colaboración.</p></div>
+                </a>
+                <a class="tarjeta-tema" href="#mantenimiento">
+                    <svg class="tarjeta-icono" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M14 6a5 5 0 0 0-6.7 6.7L3 17v4h4l4.3-4.3A5 5 0 0 0 18 10l-3 3-4-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    </svg>
+                    <div><h3>Mantenimiento</h3><p>Prevención de fallas, cuidado físico y protección de datos.</p></div>
+                </a>
+                <a class="tarjeta-tema" href="#infraestructura">
+                    <svg class="tarjeta-icono" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                        <rect x="3" y="14" width="18" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M7 7h.01M7 17h.01M11 7h7M11 17h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <div><h3>Infraestructura</h3><p>Recursos, conectividad, seguridad y espacio de trabajo.</p></div>
+                </a>
+                <a class="tarjeta-tema" href="#configuracion">
+                    <svg class="tarjeta-icono" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M8 21h8M12 17v4M7 8h10M7 11h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <div><h3>Configuración</h3><p>Preparación del sistema, aplicaciones, cuentas y periféricos.</p></div>
+                </a>
+                <a class="tarjeta-tema" href="simulador-ensamblaje-3d.html">
+                    <svg class="tarjeta-icono" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m12 3 9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+                    </svg>
+                    <div><h3>Simulador de ensamble</h3><p>Abre el simulador 3D completo para ensamblar computadores, portátiles e impresoras.</p></div>
+                </a>
+            </div>
+            <p class="introduccion">Para abrir un tema, selecciona su tarjeta o búscalo en el menú superior.</p>
+
+            <section class="conclusion" aria-labelledby="titulo-conclusion">
+                <h2 id="titulo-conclusion">¿Qué encontrarás?</h2>
+                <p>Información sobre herramientas de ofimática, el cuidado de los computadores, la planificación de infraestructura y los pasos para configurar equipos de manera segura.</p>
+            </section>
+        </section>
+
+        <section class="pagina" id="ofimatica" aria-labelledby="titulo-ofimatica">
+            <div class="temas">
+                <article>
+                    <span class="numero" aria-hidden="true">01</span>
+                    <h2 id="titulo-ofimatica">Ofimática</h2>
+                    <div class="busqueda">
+                        <label for="buscador-ofimatica">Buscar en Ofimática</label>
+                        <input class="buscador-seccion" type="search" id="buscador-ofimatica" placeholder="Escribe una palabra clave...">
+                    </div>
+                    <p class="estado-busqueda" aria-live="polite">Escribe una palabra para buscar en este tema.</p>
+                    <div class="bloque-buscable">
+                        <p>La ofimática es el conjunto de programas y servicios digitales que ayudan a crear, organizar, analizar y compartir información. Se utiliza en empresas, instituciones educativas y en el trabajo diario.</p>
+                    </div>
+                    <section class="bloque-buscable">
+                        <h3>Herramientas y usos</h3>
+                        <ul>
+                            <li><strong>Procesadores de texto:</strong> permiten redactar informes, cartas y trabajos; aplicar formato, insertar tablas y revisar ortografía.</li>
+                            <li><strong>Hojas de cálculo:</strong> programas como Excel o Calc organizan datos en filas y columnas, realizan cálculos con fórmulas y presentan resultados en gráficos.</li>
+                            <li><strong>Presentaciones:</strong> combinan texto, imágenes, gráficos y otros recursos para explicar ideas ante un público.</li>
+                            <li><strong>Correo y calendario:</strong> facilitan la comunicación, la coordinación de reuniones y el seguimiento de tareas.</li>
+                            <li><strong>Almacenamiento en la nube:</strong> permite guardar archivos en línea, acceder desde distintos dispositivos y colaborar en documentos.</li>
+                        </ul>
+                    </section>
+                    <h3>Aplicaciones de Microsoft Office</h3>
+                    <p class="bloque-buscable">Microsoft Office y Microsoft 365 reúnen aplicaciones para producir y administrar información. Las herramientas incluidas dependen de la versión, la licencia y la cuenta; estas pestañas resumen las más conocidas.</p>
+                    <div class="aplicaciones-office">
+                        <div class="pestanas-office" role="tablist" aria-label="Aplicaciones de Microsoft Office">
+                            <button class="pestana-office" id="pestana-word" type="button" role="tab" aria-selected="true" aria-controls="panel-word" tabindex="0">Word</button>
+                            <button class="pestana-office" id="pestana-excel" type="button" role="tab" aria-selected="false" aria-controls="panel-excel" tabindex="-1">Excel</button>
+                            <button class="pestana-office" id="pestana-powerpoint" type="button" role="tab" aria-selected="false" aria-controls="panel-powerpoint" tabindex="-1">PowerPoint</button>
+                            <button class="pestana-office" id="pestana-outlook" type="button" role="tab" aria-selected="false" aria-controls="panel-outlook" tabindex="-1">Outlook</button>
+                            <button class="pestana-office" id="pestana-onenote" type="button" role="tab" aria-selected="false" aria-controls="panel-onenote" tabindex="-1">OneNote</button>
+                            <button class="pestana-office" id="pestana-teams" type="button" role="tab" aria-selected="false" aria-controls="panel-teams" tabindex="-1">Teams</button>
+                            <button class="pestana-office" id="pestana-onedrive" type="button" role="tab" aria-selected="false" aria-controls="panel-onedrive" tabindex="-1">OneDrive</button>
+                            <button class="pestana-office" id="pestana-access" type="button" role="tab" aria-selected="false" aria-controls="panel-access" tabindex="-1">Access</button>
+                        </div>
+                        <div class="panel-aplicacion" id="panel-word" role="tabpanel" aria-labelledby="pestana-word">
+                            <section class="bloque-buscable">
+                                <h3>Word: documentos claros y estructurados</h3>
+                                <p>Word se utiliza para cartas, informes, trabajos y manuales. Los estilos de título crean una jerarquía coherente y permiten generar una tabla de contenido automática; los encabezados, pies de página, saltos de sección y numeración ayudan a organizar documentos extensos.</p>
+                                <ul>
+                                    <li>Aplica estilos en vez de cambiar cada título manualmente; actualiza la tabla de contenido cuando cambie el documento.</li>
+                                    <li>Usa comentarios y control de cambios para revisar en equipo, y acepta o rechaza cambios antes de distribuir la versión final.</li>
+                                    <li>Comprueba ortografía, citas, enlaces, márgenes y contraste; agrega texto alternativo a imágenes importantes.</li>
+                                    <li>Guarda una copia editable y exporta a PDF cuando necesites conservar la presentación para lectura o impresión.</li>
+                                </ul>
+                            </section>
+                        </div>
+                        <div class="panel-aplicacion" id="panel-excel" role="tabpanel" aria-labelledby="pestana-excel" hidden>
+                            <section class="bloque-buscable">
+                                <h3>Excel: análisis y control de datos</h3>
+                                <p>Excel organiza información en libros, hojas, tablas y rangos. Las fórmulas calculan resultados a partir de los datos; funciones como SUMA, PROMEDIO, SI y CONTAR.SI responden a necesidades distintas. Las referencias absolutas permiten fijar una celda al copiar una fórmula.</p>
+                                <ul>
+                                    <li>Convierte conjuntos de datos en tablas con encabezados claros y una fila por registro; evita combinar celdas dentro de los datos.</li>
+                                    <li>Valida entradas, aplica formatos condicionales con moderación y revisa errores como referencias rotas o divisiones por cero.</li>
+                                    <li>Usa tablas dinámicas para resumir categorías y gráficos adecuados para comparar valores o mostrar tendencias.</li>
+                                    <li>Verifica muestras de fórmulas con cálculos independientes: un resultado calculado no garantiza que los datos de origen sean correctos.</li>
+                                </ul>
+                            </section>
+                        </div>
+                        <div class="panel-aplicacion" id="panel-powerpoint" role="tabpanel" aria-labelledby="pestana-powerpoint" hidden>
+                            <section class="bloque-buscable">
+                                <h3>PowerPoint: comunicar una idea</h3>
+                                <p>PowerPoint permite construir presentaciones para explicar una propuesta, resumir resultados o enseñar un proceso. Una secuencia útil plantea el objetivo, desarrolla pocas ideas principales y cierra con una conclusión o una acción.</p>
+                                <ul>
+                                    <li>Usa una plantilla consistente, títulos descriptivos y texto breve; no sustituyas la explicación oral por párrafos extensos.</li>
+                                    <li>Elige gráficos legibles, contrasta texto y fondo, y agrega texto alternativo a imágenes que aporten información.</li>
+                                    <li>Incluye notas del orador para ampliar puntos sin recargar la diapositiva y ensaya la duración con anticipación.</li>
+                                    <li>Revisa enlaces, fuentes y videos en el equipo donde presentarás; exporta a PDF como alternativa de consulta.</li>
+                                </ul>
+                            </section>
+                        </div>
+                        <div class="panel-aplicacion" id="panel-outlook" role="tabpanel" aria-labelledby="pestana-outlook" hidden>
+                            <section class="bloque-buscable">
+                                <h3>Outlook: correo y organización</h3>
+                                <p>Outlook integra correo, calendario y contactos, según la cuenta y la versión. Permite coordinar reuniones, revisar disponibilidad y organizar mensajes con carpetas, categorías o reglas.</p>
+                                <ul>
+                                    <li>Escribe asuntos concretos, identifica la acción solicitada y revisa destinatarios y archivos adjuntos antes de enviar.</li>
+                                    <li>Usa CC para informar a personas y CCO cuando debas proteger las direcciones de un grupo de destinatarios.</li>
+                                    <li>Al programar una reunión, define objetivo, horario, participantes y materiales; actualiza la invitación si hay cambios.</li>
+                                    <li>Trata con cautela enlaces y archivos inesperados, incluso si parecen provenir de un contacto conocido.</li>
+                                </ul>
+                            </section>
+                        </div>
+                        <div class="panel-aplicacion" id="panel-onenote" role="tabpanel" aria-labelledby="pestana-onenote" hidden>
+                            <section class="bloque-buscable">
+                                <h3>OneNote: notas conectadas</h3>
+                                <p>OneNote organiza notas en blocs, secciones y páginas. Es útil para apuntes de clase, reuniones, procedimientos y proyectos que requieren reunir texto, imágenes, listas y referencias.</p>
+                                <ul>
+                                    <li>Define una estructura sencilla y usa títulos, etiquetas y búsqueda para recuperar información con rapidez.</li>
+                                    <li>Registra la fecha, el tema y los acuerdos; distingue tareas pendientes de notas informativas.</li>
+                                    <li>Comparte solo el bloc o la sección necesaria y comprueba quién puede consultar o editar.</li>
+                                    <li>Verifica que la sincronización haya terminado antes de depender de una nota en otro dispositivo.</li>
+                                </ul>
+                            </section>
+                        </div>
+                        <div class="panel-aplicacion" id="panel-teams" role="tabpanel" aria-labelledby="pestana-teams" hidden>
+                            <section class="bloque-buscable">
+                                <h3>Teams: colaboración y reuniones</h3>
+                                <p>Teams reúne chat, reuniones y espacios de trabajo compartidos. Los equipos y canales ayudan a organizar conversaciones por proyecto o área; las funciones disponibles varían por organización y licencia.</p>
+                                <ul>
+                                    <li>Usa canales para conversaciones que deben quedar organizadas y chats para intercambios directos.</li>
+                                    <li>Antes de una reunión, define propósito y agenda; durante ella, registra acuerdos, responsables y fechas.</li>
+                                    <li>Comparte archivos desde la ubicación del equipo para trabajar sobre una versión común y evitar copias inconexas.</li>
+                                    <li>Revisa cámara, micrófono, permisos y notificaciones; comparte únicamente la ventana o el contenido necesario.</li>
+                                </ul>
+                            </section>
+                        </div>
+                        <div class="panel-aplicacion" id="panel-onedrive" role="tabpanel" aria-labelledby="pestana-onedrive" hidden>
+                            <section class="bloque-buscable">
+                                <h3>OneDrive: archivos en la nube</h3>
+                                <p>OneDrive permite almacenar, sincronizar y compartir archivos asociados a una cuenta. La sincronización facilita acceder desde varios dispositivos, pero no sustituye por sí sola una estrategia completa de copias de seguridad.</p>
+                                <ul>
+                                    <li>Organiza carpetas con nombres descriptivos y evita mantener copias finales con nombres ambiguos.</li>
+                                    <li>Al compartir, limita el acceso a las personas necesarias y elige permisos de lectura o edición de acuerdo con la tarea.</li>
+                                    <li>Comprueba el estado de sincronización antes de apagar el equipo y conserva copias independientes de la información crítica.</li>
+                                    <li>Usa el historial de versiones para recuperar cambios cuando esté disponible; no almacenes contraseñas en documentos compartidos.</li>
+                                </ul>
+                            </section>
+                        </div>
+                        <div class="panel-aplicacion" id="panel-access" role="tabpanel" aria-labelledby="pestana-access" hidden>
+                            <section class="bloque-buscable">
+                                <h3>Access: bases de datos de escritorio</h3>
+                                <p>Access permite crear bases de datos relacionales para administrar información estructurada en escenarios pequeños o locales. Una tabla guarda registros de un tipo; las consultas seleccionan o resumen datos, y los formularios y reportes facilitan su captura y presentación.</p>
+                                <ul>
+                                    <li>Diseña tablas con campos bien definidos y una clave primaria que identifique cada registro.</li>
+                                    <li>Relaciona tablas mediante claves para reducir duplicados y mantener la consistencia de la información.</li>
+                                    <li>Prueba consultas con copias de los datos antes de ejecutar cambios y limita quién puede modificar la base.</li>
+                                    <li>Evalúa otra plataforma cuando se necesite acceso web, muchos usuarios simultáneos, alta disponibilidad o crecimiento considerable.</li>
+                                </ul>
+                            </section>
+                        </div>
+                    </div>
+                    <section class="bloque-buscable">
+                        <h3>Buenas prácticas</h3>
+                        <p>Usa nombres claros para los archivos, guarda versiones importantes, revisa los permisos antes de compartir y protege las cuentas con contraseñas seguras. En hojas de cálculo, verifica las fórmulas y los datos antes de utilizar los resultados.</p>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Ejemplo de trabajo integrado</h3>
+                        <ol>
+                            <li>Redacta un informe con el objetivo, los resultados y las conclusiones.</li>
+                            <li>Organiza los datos en una hoja de cálculo y utiliza fórmulas para calcular totales o promedios.</li>
+                            <li>Crea un gráfico para mostrar los resultados más importantes.</li>
+                            <li>Resume los hallazgos en una presentación y comparte los archivos con las personas autorizadas.</li>
+                        </ol>
+                        <p>Este flujo permite combinar varias herramientas para completar una tarea, en lugar de tratar cada documento por separado.</p>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Colaboración y formatos</h3>
+                        <p>Al trabajar en equipo, acuerden dónde guardar los archivos y cómo nombrar las versiones. Comprueba que las personas tengan permiso para editar o solo consultar. Antes de enviar un documento, revisa que el formato se pueda abrir en el equipo de destino; para compartir una versión final que no requiera edición, suele ser útil exportarla a PDF.</p>
+                    </section>
+                    <section class="quiz" aria-labelledby="quiz-ofimatica">
+                        <h3 id="quiz-ofimatica">Comprueba lo aprendido</h3>
+                        <form class="cuestionario" data-respuestas="b,a,c,b,a">
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Las hojas de cálculo organizan datos en filas y columnas y permiten hacer cálculos con fórmulas.">
+                                <legend>1. ¿Para qué se usa principalmente una hoja de cálculo?</legend>
+                                <label><input type="radio" name="quiz-ofimatica-1" value="a" required> Para limpiar físicamente el computador.</label>
+                                <label><input type="radio" name="quiz-ofimatica-1" value="b"> Para organizar datos y realizar cálculos.</label>
+                                <label><input type="radio" name="quiz-ofimatica-1" value="c"> Para configurar una red inalámbrica.</label>
+                            </fieldset>
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Los estilos de título de Word mantienen una jerarquía coherente y ayudan a crear una tabla de contenido automática.">
+                                <legend>2. ¿Qué función de Word facilita organizar un documento extenso?</legend>
+                                <label><input type="radio" name="quiz-ofimatica-2" value="a" required> Aplicar estilos a los títulos y generar una tabla de contenido.</label>
+                                <label><input type="radio" name="quiz-ofimatica-2" value="b"> Escribir cada título en una página distinta sin formato.</label>
+                                <label><input type="radio" name="quiz-ofimatica-2" value="c"> Convertir todas las páginas en imágenes.</label>
+                            </fieldset>
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Una presentación comunica ideas principales con texto breve y apoyos visuales pertinentes.">
+                                <legend>3. ¿Cuál es una buena práctica al preparar una presentación?</legend>
+                                <label><input type="radio" name="quiz-ofimatica-3" value="a" required> Copiar párrafos completos en cada diapositiva.</label>
+                                <label><input type="radio" name="quiz-ofimatica-3" value="b"> Usar muchos efectos aunque distraigan del tema.</label>
+                                <label><input type="radio" name="quiz-ofimatica-3" value="c"> Resumir las ideas y apoyarlas con elementos visuales claros.</label>
+                            </fieldset>
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="El PDF suele ser útil para compartir una versión final que no requiere edición, si el destinatario puede abrir ese formato.">
+                                <legend>4. ¿Qué formato puede ayudar a conservar la presentación de un documento final para lectura?</legend>
+                                <label><input type="radio" name="quiz-ofimatica-4" value="a" required> Un archivo temporal sin extensión.</label>
+                                <label><input type="radio" name="quiz-ofimatica-4" value="b"> PDF.</label>
+                                <label><input type="radio" name="quiz-ofimatica-4" value="c"> Una captura de pantalla de cada párrafo.</label>
+                            </fieldset>
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Antes de compartir, revisa quién necesita acceder y concede permisos de edición o lectura según la tarea.">
+                                <legend>5. Antes de compartir un archivo en equipo, ¿qué conviene revisar?</legend>
+                                <label><input type="radio" name="quiz-ofimatica-5" value="a" required> Que las personas tengan solo los permisos necesarios.</label>
+                                <label><input type="radio" name="quiz-ofimatica-5" value="b"> Que cualquier persona en internet pueda editarlo.</label>
+                                <label><input type="radio" name="quiz-ofimatica-5" value="c"> Que el archivo no tenga un nombre descriptivo.</label>
+                            </fieldset>
+                            <button type="submit">Calificar cuestionario</button>
+                            <button type="reset">Reiniciar cuestionario</button>
+                            <p class="resultado-quiz" aria-live="polite"></p>
+                        </form>
+                    </section>
+                </article>
+            </div>
+            <nav class="navegacion-tema" aria-label="Navegación entre temas">
+                <a class="inicio-link" href="#inicio">Volver a Inicio</a>
+                <a href="#mantenimiento">Siguiente: Mantenimiento</a>
+            </nav>
+        </section>
+
+        <section class="pagina" id="mantenimiento" aria-labelledby="titulo-mantenimiento">
+            <div class="temas">
+                <article>
+                    <span class="numero" aria-hidden="true">02</span>
+                    <h2 id="titulo-mantenimiento">Mantenimiento de equipos de cómputo</h2>
+                    <div class="busqueda">
+                        <label for="buscador-mantenimiento">Buscar en Mantenimiento de equipos</label>
+                        <input class="buscador-seccion" type="search" id="buscador-mantenimiento" placeholder="Escribe una palabra clave...">
+                    </div>
+                    <p class="estado-busqueda" aria-live="polite">Escribe una palabra para buscar en este tema.</p>
+                    <div class="bloque-buscable">
+                        <p>El mantenimiento comprende las tareas que conservan el computador y sus periféricos en buen estado. Ayuda a prevenir interrupciones, proteger la información y extender la vida útil del equipo.</p>
+                    </div>
+                    <section class="bloque-buscable">
+                        <h3>Tipos de mantenimiento</h3>
+                        <ul>
+                            <li><strong>Preventivo:</strong> se realiza periódicamente para reducir la posibilidad de fallas. Incluye limpiar ventilaciones, revisar cables, actualizar programas y comprobar el estado del almacenamiento.</li>
+                            <li><strong>Correctivo:</strong> se aplica cuando ya existe un problema. Consiste en diagnosticar la causa y reparar o reemplazar el componente defectuoso.</li>
+                            <li><strong>Software:</strong> mantener el sistema y las aplicaciones actualizadas, revisar el espacio disponible y utilizar herramientas de seguridad confiables.</li>
+                            <li><strong>Hardware:</strong> inspeccionar teclado, pantalla, ventiladores y conexiones; evitar golpes, líquidos, calor excesivo y acumulación de polvo.</li>
+                        </ul>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Seguridad durante la limpieza</h3>
+                        <p>Apaga y desconecta el equipo antes de limpiar su exterior. Usa un paño suave y seco; no rocíes líquidos directamente ni abras el computador si no tienes autorización y conocimientos. Para reparaciones internas, recurre a personal capacitado y sigue las recomendaciones del fabricante.</p>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Protección de la información</h3>
+                        <p>Realiza copias de seguridad de los archivos importantes en un medio confiable. Antes de una reparación, informa al usuario y protege sus datos personales.</p>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Señales que conviene revisar</h3>
+                        <ul>
+                            <li>El equipo se apaga, se reinicia o se calienta más de lo habitual.</li>
+                            <li>Los ventiladores hacen ruidos inusuales o las salidas de aire están obstruidas.</li>
+                            <li>El sistema presenta lentitud repentina, errores frecuentes o poco espacio disponible.</li>
+                            <li>El teclado, el mouse, la pantalla u otro periférico deja de responder.</li>
+                        </ul>
+                        <p>Una señal puede tener varias causas. Anota cuándo ocurre y qué cambió recientemente; evita abrir el equipo o instalar programas de diagnóstico sin autorización.</p>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Plan preventivo orientativo</h3>
+                        <ul>
+                            <li><strong>De forma habitual:</strong> mantener el área limpia y despejada, cuidar los cables y apagar correctamente el equipo.</li>
+                            <li><strong>Periódicamente:</strong> revisar actualizaciones, espacio disponible, copias de seguridad y el estado de los periféricos.</li>
+                            <li><strong>Según el entorno y el fabricante:</strong> programar una limpieza más detallada y una revisión técnica cuando sea necesaria.</li>
+                        </ul>
+                        <p>La frecuencia debe ajustarse al uso, al ambiente y a las recomendaciones del fabricante. Llevar un registro de fechas, síntomas y acciones facilita detectar problemas recurrentes.</p>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Diagnóstico ordenado de fallas</h3>
+                        <ol>
+                            <li><strong>Precisar el síntoma:</strong> pregunta qué ocurre, desde cuándo, con qué frecuencia y qué cambios precedieron al problema.</li>
+                            <li><strong>Proteger la información:</strong> si el equipo aún funciona, confirma que los archivos importantes tengan una copia accesible antes de realizar pruebas que puedan afectarlos.</li>
+                            <li><strong>Comprobar lo simple:</strong> revisa conexiones externas, alimentación, mensajes de error y dispositivos conectados, sin desarmar el equipo.</li>
+                            <li><strong>Aislar una variable:</strong> cambia una sola condición a la vez y anota el resultado; así es más fácil identificar qué acción influye en la falla.</li>
+                            <li><strong>Documentar y escalar:</strong> registra pruebas y resultados. Si hay olor a quemado, líquido, batería hinchada, calor extremo o riesgo eléctrico, deja de usar el equipo y solicita soporte técnico.</li>
+                        </ol>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Cuidado según el componente</h3>
+                        <ul>
+                            <li><strong>Ventilación:</strong> no tapes rejillas; coloca el equipo en una superficie firme y deja espacio alrededor para que circule el aire.</li>
+                            <li><strong>Batería:</strong> evita el calor excesivo y utiliza cargadores compatibles. Si notas deformación o hinchazón, no la presiones ni intentes retirarla sin capacitación.</li>
+                            <li><strong>Almacenamiento:</strong> mantén espacio libre para las actualizaciones y conserva copias externas de los datos importantes; una unidad puede fallar sin aviso.</li>
+                            <li><strong>Periféricos:</strong> desconecta cables sujetando el conector, no el cable, y guarda los accesorios protegidos de golpes y humedad.</li>
+                            <li><strong>Electricidad estática:</strong> las intervenciones internas deben seguir el procedimiento del fabricante y usar protección apropiada contra descargas electrostáticas.</li>
+                        </ul>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Registro de mantenimiento</h3>
+                        <p>Una bitácora técnica ayuda a distinguir una falla aislada de un problema recurrente. Registra el identificador del equipo, fecha, síntoma reportado, verificaciones realizadas, resultado, repuestos autorizados y responsable. No incluyas contraseñas ni datos personales que no sean necesarios.</p>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Mantenimiento de portátiles</h3>
+                        <p>Úsalos sobre una superficie firme que no cubra las rejillas y transporta el equipo en una funda. Limpia pantalla y teclado con el método recomendado por el fabricante. Si la batería se hincha, deja de usar el portátil y solicita soporte; no la presiones ni intentes perforarla o retirarla sin capacitación.</p>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Mantenimiento de impresoras</h3>
+                        <p>Utiliza papel compatible y guárdalo seco. Ante un atasco, apaga la impresora y retira el papel siguiendo las instrucciones del fabricante, sin tirar con fuerza. Mantén limpios el exterior y la bandeja; cambia tinta o tóner con el procedimiento indicado y evita tocar componentes internos sensibles.</p>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Mantenimiento de celulares</h3>
+                        <p>Protege el celular de golpes, humedad y calor; limpia la pantalla con un paño suave y seco. Usa cargadores compatibles y mantén libres los puertos. Si la batería se calienta demasiado, se deforma o se hincha, deja de cargar y usar el dispositivo y busca servicio técnico autorizado.</p>
+                    </section>
+                    <section class="explorador-equipos bloque-buscable" aria-labelledby="titulo-explorador-equipos">
+                        <h3 id="titulo-explorador-equipos">Explora las partes del equipo</h3>
+                        <p>Elige un equipo y pulsa los puntos numerados de la ilustración para conocer sus partes y cuidados.</p>
+                        <div class="selector-equipos" role="group" aria-label="Seleccionar tipo de equipo">
+                            <button type="button" class="selector-equipo" data-equipo="escritorio" aria-pressed="true">Computador de escritorio</button>
+                            <button type="button" class="selector-equipo" data-equipo="portatil" aria-pressed="false">Portátil</button>
+                            <button type="button" class="selector-equipo" data-equipo="impresora" aria-pressed="false">Impresora</button>
+                            <button type="button" class="selector-equipo" data-equipo="celular" aria-pressed="false">Celular</button>
+                        </div>
+                        <figure class="diagrama">
+                            <svg class="diagrama-equipo" data-ilustracion="escritorio" viewBox="0 0 620 300" role="group" aria-label="Diagrama interactivo de un computador de escritorio">
+                                <rect x="100" y="35" width="300" height="175" rx="12" fill="#292226"/>
+                                <rect x="114" y="49" width="272" height="145" rx="5" fill="#faedef"/>
+                                <path d="M225 210h50v24h-50zM195 235h110l18 11H177z" fill="#d93b47"/>
+                                <rect x="445" y="70" width="90" height="170" rx="10" fill="#292226"/>
+                                <circle cx="490" cy="130" r="25" fill="#faedef"/>
+                                <circle cx="490" cy="130" r="12" fill="#e98d94"/>
+                                <circle cx="490" cy="210" r="6" fill="#f3c969"/>
+                                <path d="M145 270h190l18 12H127z" fill="#686066"/>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Pantalla" data-descripcion="Pantalla: límpiala con un paño suave y evita presionarla o rociarle líquidos.">
+                                    <circle cx="250" cy="112" r="15"/><text x="250" y="112">1</text>
+                                </g>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Base y soporte del monitor" data-descripcion="Base y soporte: comprueba que estén firmes y que el monitor quede estable.">
+                                    <circle cx="250" cy="225" r="15"/><text x="250" y="225">2</text>
+                                </g>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Teclado" data-descripcion="Teclado: retira el polvo con el equipo apagado y no viertas líquidos entre las teclas.">
+                                    <circle cx="235" cy="267" r="15"/><text x="235" y="267">3</text>
+                                </g>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Ventilación de la torre" data-descripcion="Ventilación de la torre: mantenla despejada para que el aire circule; no introduzcas objetos en las rejillas.">
+                                    <circle cx="490" cy="130" r="15"/><text x="490" y="130">4</text>
+                                </g>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Botón de encendido" data-descripcion="Botón de encendido: úsalo para apagar el equipo correctamente antes de desconectarlo o limpiarlo.">
+                                    <circle cx="490" cy="210" r="15"/><text x="490" y="210">5</text>
+                                </g>
+                            </svg>
+                            <svg class="diagrama-equipo" data-ilustracion="portatil" viewBox="0 0 620 300" role="group" aria-label="Diagrama interactivo de un portátil" hidden>
+                                <path d="M190 42h240a12 12 0 0 1 12 12v150H178V54a12 12 0 0 1 12-12z" fill="#292226"/>
+                                <rect x="193" y="57" width="234" height="131" rx="4" fill="#faedef"/>
+                                <path d="M160 205h300l38 48H122z" fill="#686066"/>
+                                <path d="M210 216h200l16 20H194z" fill="#d6cdd0"/>
+                                <rect x="265" y="220" width="90" height="19" rx="4" fill="#faedef"/>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Pantalla del portátil" data-descripcion="Pantalla: límpiala con un paño suave y cierra el portátil sin dejar objetos sobre el teclado.">
+                                    <circle cx="310" cy="120" r="15"/><text x="310" y="120">1</text>
+                                </g>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Teclado del portátil" data-descripcion="Teclado: evita comer o beber encima y limpia el polvo con el equipo apagado.">
+                                    <circle cx="230" cy="225" r="15"/><text x="230" y="225">2</text>
+                                </g>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Panel táctil" data-descripcion="Panel táctil: mantenlo seco y limpio; no lo raspes con objetos ni apliques limpiadores directamente.">
+                                    <circle cx="310" cy="230" r="15"/><text x="310" y="230">3</text>
+                                </g>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Rejillas de ventilación" data-descripcion="Rejillas: usa el portátil en una superficie firme y no las cubras con telas o almohadas.">
+                                    <circle cx="435" cy="220" r="15"/><text x="435" y="220">4</text>
+                                </g>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Batería" data-descripcion="Batería: evita el calor excesivo. Si está hinchada o deformada, deja de usar el portátil y busca soporte técnico.">
+                                    <circle cx="420" cy="65" r="15"/><text x="420" y="65">5</text>
+                                </g>
+                            </svg>
+                            <svg class="diagrama-equipo" data-ilustracion="impresora" viewBox="0 0 620 300" role="group" aria-label="Diagrama interactivo de una impresora" hidden>
+                                <path d="M205 45h210v62H205z" fill="#faedef" stroke="#292226" stroke-width="8"/>
+                                <path d="M150 103h320a25 25 0 0 1 25 25v92H125v-92a25 25 0 0 1 25-25z" fill="#686066"/>
+                                <rect x="210" y="145" width="200" height="42" rx="5" fill="#292226"/>
+                                <path d="M185 220h250v32H185z" fill="#d6cdd0"/>
+                                <rect x="438" y="116" width="28" height="16" rx="5" fill="#f3c969"/>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Bandeja de papel" data-descripcion="Bandeja de papel: usa hojas del tipo indicado y colócalas alineadas, sin sobrecargarla.">
+                                    <circle cx="310" cy="75" r="15"/><text x="310" y="75">1</text>
+                                </g>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Panel de control" data-descripcion="Panel de control: revisa los mensajes antes de repetir una impresión o cambiar ajustes.">
+                                    <circle cx="452" cy="124" r="15"/><text x="452" y="124">2</text>
+                                </g>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Cartucho de tinta o tóner" data-descripcion="Cartucho: reemplázalo siguiendo el manual del fabricante y evita tocar las zonas sensibles.">
+                                    <circle cx="310" cy="164" r="15"/><text x="310" y="164">3</text>
+                                </g>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Bandeja de salida" data-descripcion="Bandeja de salida: retira las hojas impresas con cuidado y mantenla libre de objetos.">
+                                    <circle cx="310" cy="236" r="15"/><text x="310" y="236">4</text>
+                                </g>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Zona de atasco de papel" data-descripcion="Atasco: apaga la impresora y sigue las instrucciones del fabricante; no tires del papel con fuerza.">
+                                    <circle cx="160" cy="160" r="15"/><text x="160" y="160">5</text>
+                                </g>
+                            </svg>
+                            <svg class="diagrama-equipo" data-ilustracion="celular" viewBox="0 0 620 300" role="group" aria-label="Diagrama interactivo de un celular" hidden>
+                                <rect x="238" y="18" width="144" height="264" rx="24" fill="#292226"/>
+                                <rect x="250" y="48" width="120" height="205" rx="8" fill="#faedef"/>
+                                <rect x="287" y="30" width="46" height="5" rx="3" fill="#d6cdd0"/>
+                                <circle cx="310" cy="267" r="7" fill="#d6cdd0"/>
+                                <circle cx="357" cy="36" r="5" fill="#e98d94"/>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Pantalla del celular" data-descripcion="Pantalla: límpiala con un paño suave y protégela de golpes y presión excesiva.">
+                                    <circle cx="310" cy="145" r="15"/><text x="310" y="145">1</text>
+                                </g>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Cámara" data-descripcion="Cámara: limpia el lente con un paño apropiado y evita rayarlo o tocarlo con objetos duros.">
+                                    <circle cx="357" cy="36" r="15"/><text x="357" y="36">2</text>
+                                </g>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Botones laterales" data-descripcion="Botones laterales: mantenlos secos y no los fuerces si se quedan atascados.">
+                                    <circle cx="385" cy="115" r="15"/><text x="385" y="115">3</text>
+                                </g>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Puerto de carga" data-descripcion="Puerto de carga: mantenlo libre de humedad y residuos. No introduzcas objetos metálicos para limpiarlo.">
+                                    <circle cx="310" cy="276" r="15"/><text x="310" y="276">4</text>
+                                </g>
+                                <g class="parte-interactiva" role="button" tabindex="0" aria-label="Batería interna" data-descripcion="Batería interna: si el celular se hincha o se calienta demasiado, deja de cargarlo y solicita servicio técnico.">
+                                    <circle cx="258" cy="195" r="15"/><text x="258" y="195">5</text>
+                                </g>
+                            </svg>
+                            <figcaption>Los puntos numerados señalan partes externas o zonas de cuidado. Las reparaciones internas deben seguir las indicaciones del fabricante y quedar a cargo de personal capacitado.</figcaption>
+                        </figure>
+                        <p class="detalle-parte" id="detalle-parte" role="status" aria-live="polite">Selecciona un punto numerado para ver recomendaciones sobre esa parte.</p>
+                    </section>
+                    <section class="quiz" aria-labelledby="quiz-mantenimiento">
+                        <h3 id="quiz-mantenimiento">Comprueba lo aprendido</h3>
+                        <form class="cuestionario" data-respuestas="a,b,c,a,c,b">
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Apaga y desconecta el equipo antes de limpiar su exterior; no apliques líquidos directamente.">
+                                <legend>1. ¿Qué debes hacer antes de limpiar el exterior de un computador de escritorio?</legend>
+                                <label><input type="radio" name="quiz-mantenimiento-1" value="a" required> Apagarlo y desconectarlo de la corriente.</label>
+                                <label><input type="radio" name="quiz-mantenimiento-1" value="b"> Rociar líquido directamente sobre la pantalla.</label>
+                                <label><input type="radio" name="quiz-mantenimiento-1" value="c"> Abrir la torre sin revisar las indicaciones del fabricante.</label>
+                            </fieldset>
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Mantén libres las rejillas y usa el portátil sobre una superficie firme.">
+                                <legend>2. Un portátil se calienta más de lo habitual. ¿Qué cuidado básico conviene comprobar primero?</legend>
+                                <label><input type="radio" name="quiz-mantenimiento-2" value="a" required> Cubrir las rejillas para evitar que entre polvo.</label>
+                                <label><input type="radio" name="quiz-mantenimiento-2" value="b"> Que las rejillas estén libres y el equipo esté sobre una superficie firme.</label>
+                                <label><input type="radio" name="quiz-mantenimiento-2" value="c"> Dejarlo sobre una almohada mientras funciona.</label>
+                            </fieldset>
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Apaga la impresora y sigue las instrucciones para retirar el papel sin tirar con fuerza.">
+                                <legend>3. La impresora tiene papel atascado. ¿Cuál es la acción más segura?</legend>
+                                <label><input type="radio" name="quiz-mantenimiento-3" value="a" required> Tirar rápidamente de la hoja sin apagarla.</label>
+                                <label><input type="radio" name="quiz-mantenimiento-3" value="b"> Introducir un objeto metálico para empujar el papel.</label>
+                                <label><input type="radio" name="quiz-mantenimiento-3" value="c"> Apagarla y seguir el procedimiento indicado por el fabricante.</label>
+                            </fieldset>
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Usa un paño suave y evita aplicar líquidos directamente sobre el celular.">
+                                <legend>4. ¿Cómo es recomendable limpiar la pantalla de un celular?</legend>
+                                <label><input type="radio" name="quiz-mantenimiento-4" value="a" required> Con un paño suave, sin rociar líquidos directamente.</label>
+                                <label><input type="radio" name="quiz-mantenimiento-4" value="b"> Con un objeto duro para quitar las manchas.</label>
+                                <label><input type="radio" name="quiz-mantenimiento-4" value="c"> Mientras el teléfono está conectado y cargando.</label>
+                            </fieldset>
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Una batería hinchada puede ser peligrosa: deja de usar y cargar el celular y busca servicio técnico.">
+                                <legend>5. La batería de un celular parece hinchada. ¿Qué debes hacer?</legend>
+                                <label><input type="radio" name="quiz-mantenimiento-5" value="a" required> Presionarla para que vuelva a su forma.</label>
+                                <label><input type="radio" name="quiz-mantenimiento-5" value="b"> Seguir cargando el teléfono durante la noche.</label>
+                                <label><input type="radio" name="quiz-mantenimiento-5" value="c"> Dejar de usarlo y cargarlo, y solicitar soporte técnico.</label>
+                            </fieldset>
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Protege los datos y realiza una copia de seguridad antes de una reparación, con autorización del usuario.">
+                                <legend>6. ¿Qué conviene hacer antes de llevar un equipo a reparación?</legend>
+                                <label><input type="radio" name="quiz-mantenimiento-6" value="a" required> Compartir la contraseña con cualquier persona que lo revise.</label>
+                                <label><input type="radio" name="quiz-mantenimiento-6" value="b"> Proteger los datos y confirmar que exista una copia de seguridad.</label>
+                                <label><input type="radio" name="quiz-mantenimiento-6" value="c"> Borrar todos los archivos sin consultar al usuario.</label>
+                            </fieldset>
+                            <button type="submit">Calificar cuestionario</button>
+                            <button type="reset">Reiniciar cuestionario</button>
+                            <p class="resultado-quiz" aria-live="polite"></p>
+                        </form>
+                    </section>
+                </article>
+            </div>
+            <nav class="navegacion-tema" aria-label="Navegación entre temas">
+                <a href="#ofimatica">Anterior: Ofimática</a>
+                <a class="inicio-link" href="#inicio">Inicio</a>
+                <a href="#infraestructura">Siguiente: Infraestructura</a>
+            </nav>
+        </section>
+
+        <section class="pagina" id="infraestructura" aria-labelledby="titulo-infraestructura">
+            <div class="temas">
+                <article>
+                    <span class="numero" aria-hidden="true">03</span>
+                    <h2 id="titulo-infraestructura">Establecer requisitos de infraestructura</h2>
+                    <div class="busqueda">
+                        <label for="buscador-infraestructura">Buscar en Infraestructura</label>
+                        <input class="buscador-seccion" type="search" id="buscador-infraestructura" placeholder="Escribe una palabra clave...">
+                    </div>
+                    <p class="estado-busqueda" aria-live="polite">Escribe una palabra para buscar en este tema.</p>
+                    <div class="bloque-buscable">
+                        <p>Establecer requisitos significa identificar los recursos tecnológicos, físicos y humanos necesarios para que un servicio o sistema funcione de manera adecuada. Primero se aclara qué tareas se realizarán, quiénes usarán el sistema y cuántos usuarios se esperan.</p>
+                    </div>
+                    <section class="bloque-buscable">
+                        <h3>Recursos tecnológicos</h3>
+                        <ul>
+                            <li><strong>Computadores:</strong> procesador, memoria RAM, almacenamiento y periféricos adecuados para las aplicaciones que se utilizarán.</li>
+                            <li><strong>Software:</strong> sistema operativo compatible, programas requeridos, licencias y herramientas de seguridad.</li>
+                            <li><strong>Red:</strong> conexión a Internet, cobertura Wi-Fi o cableada, equipos de red y capacidad suficiente para los usuarios.</li>
+                            <li><strong>Servicios:</strong> impresoras, almacenamiento compartido, servidores o servicios en la nube, según las necesidades.</li>
+                        </ul>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Espacio, seguridad y crecimiento</h3>
+                        <ul>
+                            <li>Verificar espacio físico, ventilación, mobiliario, tomas eléctricas y protección ante cortes de energía.</li>
+                            <li>Definir controles de acceso, respaldo de datos, privacidad y medidas de protección de la red.</li>
+                            <li>Considerar presupuesto, mantenimiento, soporte técnico y costos de licencias.</li>
+                            <li>Planear capacidad adicional para incorporar más usuarios o equipos en el futuro.</li>
+                        </ul>
+                        <p>Conviene registrar los requisitos y comprobarlos antes de comprar o instalar equipos. Así se evitan incompatibilidades y gastos innecesarios.</p>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Pasos para definir los requisitos</h3>
+                        <ol>
+                            <li>Consultar a las personas usuarias y describir las tareas que necesitan realizar.</li>
+                            <li>Contar usuarios, equipos y periféricos actuales; identificar qué se puede reutilizar.</li>
+                            <li>Determinar qué programas, servicios y conexiones se necesitan, y revisar sus requisitos publicados.</li>
+                            <li>Definir necesidades de seguridad, respaldo, soporte y disponibilidad.</li>
+                            <li>Comparar opciones y costos, y validar la propuesta antes de realizar compras o instalaciones.</li>
+                        </ol>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Dimensionamiento: de la necesidad a la capacidad</h3>
+                        <p>Los requisitos deben relacionarse con cargas de trabajo medibles, no con una lista genérica de componentes. Como mínimo, distingue usuarios registrados de usuarios simultáneos y documenta las aplicaciones que más recursos consumen. Confirma los requisitos publicados por cada proveedor antes de comprar.</p>
+                        <div class="tabla-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Recurso</th>
+                                        <th scope="col">Qué estimar</th>
+                                        <th scope="col">Cómo validarlo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Equipos</td>
+                                        <td>Tipo de tarea, aplicaciones abiertas al mismo tiempo, periféricos y vida útil esperada.</td>
+                                        <td>Comparar requisitos recomendados del software y probar tareas representativas.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Red</td>
+                                        <td>Usuarios simultáneos, videollamadas, sincronización y transferencia de archivos.</td>
+                                        <td>Medir cobertura y rendimiento en horas de uso; incluir capacidad para crecimiento y picos.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Almacenamiento</td>
+                                        <td>Datos actuales, aumento esperado, retención, versiones y espacio temporal.</td>
+                                        <td>Proyectar el consumo durante el periodo de planificación y verificar la restauración de copias.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Servicios y soporte</td>
+                                        <td>Disponibilidad requerida, horario de atención, licencias y responsables.</td>
+                                        <td>Definir quién monitorea, resuelve incidentes y autoriza cambios.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>Deja un margen razonable para actualizaciones, crecimiento y variaciones de uso. El margen no reemplaza las mediciones ni los requisitos del fabricante.</p>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Disponibilidad, respaldo y continuidad</h3>
+                        <ul>
+                            <li>Identifica qué procesos no pueden detenerse y cuánto tiempo de interrupción es aceptable para cada uno.</li>
+                            <li>Define frecuencia, responsable y ubicación de las copias de seguridad; prueba periódicamente que los archivos se puedan restaurar.</li>
+                            <li>Evalúa protección eléctrica y condiciones ambientales de acuerdo con el equipo y la instalación; consulta a personal calificado para cambios eléctricos.</li>
+                            <li>Documenta inventario, garantías, licencias, contactos de soporte y pasos de recuperación accesibles para el personal autorizado.</li>
+                            <li>Incluye accesibilidad, ergonomía, privacidad y eliminación segura de equipos en el plan de infraestructura.</li>
+                        </ul>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Ejemplo de una lista de requisitos</h3>
+                        <p>La siguiente tabla muestra cómo documentar necesidades para un pequeño espacio de trabajo. Las especificaciones reales deben confirmarse según el software, la cantidad de usuarios y el presupuesto.</p>
+                        <div class="tabla-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Área</th>
+                                        <th scope="col">Qué definir</th>
+                                        <th scope="col">Cómo comprobarlo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Equipos</td>
+                                        <td>Rendimiento, memoria, almacenamiento y periféricos necesarios.</td>
+                                        <td>Comparar con los requisitos de las aplicaciones que se usarán.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Red</td>
+                                        <td>Cobertura, conexión cableada o Wi-Fi y cantidad de dispositivos.</td>
+                                        <td>Probar la conexión en las áreas de trabajo y en horas de uso.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Seguridad</td>
+                                        <td>Cuentas, permisos, copias de respaldo y protección de datos.</td>
+                                        <td>Revisar las políticas y asignar responsables de soporte.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Espacio y energía</td>
+                                        <td>Ventilación, tomas eléctricas, mobiliario y protección eléctrica.</td>
+                                        <td>Inspeccionar el lugar antes de instalar los equipos.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="rompecabezas-red bloque-buscable" aria-labelledby="titulo-rompecabezas-red">
+                        <h3 id="titulo-rompecabezas-red">Arma el diagrama de la red</h3>
+                        <p>Arrastra cada pieza a un espacio del tablero, o selecciónala con un clic y luego elige el espacio. Puedes mover una pieza colocada haciendo clic en su espacio.</p>
+                        <p id="estado-rompecabezas" role="status" aria-live="polite">Organiza la conexión desde Internet, pasando por el router, hasta los equipos.</p>
+                        <div class="tablero-red" aria-label="Tablero del rompecabezas de red">
+                            <svg class="conexiones-red" viewBox="0 0 640 270" aria-hidden="true" focusable="false">
+                                <path d="M183 135h52m170 0h20m0-90v180m0-180h30m-30 90h30m-30 90h30" fill="none" stroke="var(--acento)" stroke-width="4" stroke-linecap="round"/>
+                                <circle cx="425" cy="135" r="7" fill="var(--acento)"/>
+                            </svg>
+                            <button type="button" class="zona-rompecabezas" data-zona="internet" data-etiqueta="Punto de entrada">
+                                <span class="etiqueta-zona">Punto de entrada</span>
+                                <span class="ocupacion-zona">Arrastra o elige una pieza</span>
+                            </button>
+                            <button type="button" class="zona-rompecabezas" data-zona="router" data-etiqueta="Nodo central">
+                                <span class="etiqueta-zona">Nodo central</span>
+                                <span class="ocupacion-zona">Arrastra o elige una pieza</span>
+                            </button>
+                            <button type="button" class="zona-rompecabezas" data-zona="computador" data-etiqueta="Equipo destino 1">
+                                <span class="etiqueta-zona">Equipo destino 1</span>
+                                <span class="ocupacion-zona">Arrastra o elige una pieza</span>
+                            </button>
+                            <button type="button" class="zona-rompecabezas" data-zona="impresora" data-etiqueta="Equipo destino 2">
+                                <span class="etiqueta-zona">Equipo destino 2</span>
+                                <span class="ocupacion-zona">Arrastra o elige una pieza</span>
+                            </button>
+                            <button type="button" class="zona-rompecabezas" data-zona="portatil" data-etiqueta="Equipo destino 3">
+                                <span class="etiqueta-zona">Equipo destino 3</span>
+                                <span class="ocupacion-zona">Arrastra o elige una pieza</span>
+                            </button>
+                        </div>
+                        <h4>Piezas disponibles</h4>
+                        <div class="bandeja-piezas" aria-label="Piezas del rompecabezas">
+                            <button type="button" class="pieza-rompecabezas" draggable="true" data-pieza="impresora" data-destino="Equipo destino 2" data-informacion="La impresora es un periférico que recibe trabajos de los equipos y produce copias en papel. Puede conectarse por cable o por la red; su disponibilidad depende de la conexión, los controladores y los permisos configurados.">Impresora</button>
+                            <button type="button" class="pieza-rompecabezas" draggable="true" data-pieza="portatil" data-destino="Equipo destino 3" data-informacion="El portátil es un equipo de usuario que puede conectarse a la red por Wi-Fi o por cable, según sus puertos y adaptadores. La cobertura, la autenticación y las políticas de acceso determinan los servicios disponibles.">Portátil</button>
+                            <button type="button" class="pieza-rompecabezas" draggable="true" data-pieza="computador" data-destino="Equipo destino 1" data-informacion="El computador es un equipo final que utiliza servicios de la red, como Internet, archivos compartidos o aplicaciones. Puede conectarse al router de forma cableada o inalámbrica.">Computador</button>
+                            <button type="button" class="pieza-rompecabezas" draggable="true" data-pieza="router" data-destino="Nodo central" data-informacion="El router dirige el tráfico entre redes y, en muchos hogares u oficinas, también proporciona Wi-Fi y conecta los dispositivos de la red local. Debe configurarse con seguridad y capacidad adecuadas para sus usuarios.">Router / Wi-Fi</button>
+                            <button type="button" class="pieza-rompecabezas" draggable="true" data-pieza="internet" data-destino="Punto de entrada" data-informacion="Internet es la red externa a la oficina que ofrece acceso a servicios en línea. El proveedor entrega la conexión; el router permite compartirla con los dispositivos autorizados de la red local.">Internet</button>
+                        </div>
+                        <p id="informacion-pieza-red" class="info-rompecabezas" role="status" aria-live="polite">Selecciona una pieza para conocer su función en el diagrama.</p>
+                        <div class="acciones-rompecabezas">
+                            <button type="button" id="evaluar-rompecabezas-red">Evaluar ubicaciones</button>
+                            <button type="button" id="reiniciar-rompecabezas-red">Reiniciar rompecabezas</button>
+                        </div>
+                        <div class="resultado-rompecabezas" aria-live="polite">
+                            <p id="resumen-rompecabezas-red"></p>
+                            <ul id="detalle-evaluacion-red" class="detalle-evaluacion"></ul>
+                        </div>
+                    </section>
+                    <section class="quiz" aria-labelledby="quiz-infraestructura">
+                        <h3 id="quiz-infraestructura">Comprueba lo aprendido</h3>
+                        <form class="cuestionario" data-respuestas="c,b,a,c,b">
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Primero identifica las tareas, usuarios y recursos; luego compara las opciones con esas necesidades.">
+                                <legend>1. ¿Cuál es un buen primer paso para definir la infraestructura?</legend>
+                                <label><input type="radio" name="quiz-infraestructura-1" value="a" required> Comprar los equipos más costosos disponibles.</label>
+                                <label><input type="radio" name="quiz-infraestructura-1" value="b"> Instalar programas antes de conocer las necesidades.</label>
+                                <label><input type="radio" name="quiz-infraestructura-1" value="c"> Identificar las tareas, usuarios y recursos necesarios.</label>
+                            </fieldset>
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Los requisitos deben basarse en las aplicaciones, el número de usuarios y las tareas previstas, no solo en el precio.">
+                                <legend>2. ¿Cómo conviene elegir las características de los equipos?</legend>
+                                <label><input type="radio" name="quiz-infraestructura-2" value="a" required> Elegir el mismo modelo sin importar el uso.</label>
+                                <label><input type="radio" name="quiz-infraestructura-2" value="b"> Comparar los requisitos de las aplicaciones con las tareas y usuarios.</label>
+                                <label><input type="radio" name="quiz-infraestructura-2" value="c"> Comprar el equipo más económico sin verificar compatibilidad.</label>
+                            </fieldset>
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Probar la conexión en las áreas y horarios de uso ayuda a detectar zonas con poca cobertura o capacidad.">
+                                <legend>3. ¿Qué permite comprobar si la red cubre bien un espacio de trabajo?</legend>
+                                <label><input type="radio" name="quiz-infraestructura-3" value="a" required> Probar la conexión en las áreas y horarios donde se utilizará.</label>
+                                <label><input type="radio" name="quiz-infraestructura-3" value="b"> Revisar únicamente el color del router.</label>
+                                <label><input type="radio" name="quiz-infraestructura-3" value="c"> Desconectar los equipos antes de medir la cobertura.</label>
+                            </fieldset>
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Las copias de seguridad deben probarse mediante restauraciones para confirmar que los datos se pueden recuperar.">
+                                <legend>4. ¿Cómo se comprueba que una copia de seguridad será útil?</legend>
+                                <label><input type="radio" name="quiz-infraestructura-4" value="a" required> Asumir que funciona porque se creó una vez.</label>
+                                <label><input type="radio" name="quiz-infraestructura-4" value="b"> Guardar la única copia junto al equipo que podría fallar.</label>
+                                <label><input type="radio" name="quiz-infraestructura-4" value="c"> Probar periódicamente que los archivos puedan restaurarse.</label>
+                            </fieldset>
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Evalúa la ventilación, el mobiliario y la energía antes de instalar; los cambios eléctricos corresponden a personal calificado.">
+                                <legend>5. ¿Qué se debe revisar antes de instalar equipos en una oficina?</legend>
+                                <label><input type="radio" name="quiz-infraestructura-5" value="a" required> Solo el espacio disponible para colocar cajas.</label>
+                                <label><input type="radio" name="quiz-infraestructura-5" value="b"> Ventilación, mobiliario, tomas eléctricas y necesidades de protección.</label>
+                                <label><input type="radio" name="quiz-infraestructura-5" value="c"> La cantidad de fondos de pantalla que se instalarán.</label>
+                            </fieldset>
+                            <button type="submit">Calificar cuestionario</button>
+                            <button type="reset">Reiniciar cuestionario</button>
+                            <p class="resultado-quiz" aria-live="polite"></p>
+                        </form>
+                    </section>
+                </article>
+            </div>
+            <nav class="navegacion-tema" aria-label="Navegación entre temas">
+                <a href="#mantenimiento">Anterior: Mantenimiento</a>
+                <a class="inicio-link" href="#inicio">Inicio</a>
+                <a href="#configuracion">Siguiente: Configuración</a>
+            </nav>
+        </section>
+
+        <section class="pagina" id="configuracion" aria-labelledby="titulo-configuracion">
+            <div class="temas">
+                <article>
+                    <span class="numero" aria-hidden="true">04</span>
+                    <h2 id="titulo-configuracion">Configuración de equipos</h2>
+                    <div class="busqueda">
+                        <label for="buscador-configuracion">Buscar en Configuración de equipos</label>
+                        <input class="buscador-seccion" type="search" id="buscador-configuracion" placeholder="Escribe una palabra clave...">
+                    </div>
+                    <p class="estado-busqueda" aria-live="polite">Escribe una palabra para buscar en este tema.</p>
+                    <div class="bloque-buscable">
+                        <p>Configurar un equipo es preparar su hardware y software para el uso previsto. La configuración debe cumplir los requisitos definidos y las políticas de seguridad de la organización.</p>
+                    </div>
+                    <section class="bloque-buscable">
+                        <h3>Proceso recomendado</h3>
+                        <ul>
+                            <li><strong>Revisión inicial:</strong> comprobar el estado físico, los componentes, los periféricos y la compatibilidad con el uso esperado.</li>
+                            <li><strong>Sistema:</strong> instalar o preparar el sistema operativo y aplicar sus actualizaciones y controladores compatibles.</li>
+                            <li><strong>Preferencias:</strong> ajustar idioma, fecha, zona horaria, pantalla, impresoras y opciones de accesibilidad según el usuario.</li>
+                            <li><strong>Conectividad:</strong> configurar la red siguiendo las instrucciones autorizadas y comprobar el acceso a los servicios necesarios.</li>
+                            <li><strong>Aplicaciones:</strong> instalar únicamente programas autorizados y verificar que abran y funcionen correctamente.</li>
+                            <li><strong>Seguridad:</strong> usar cuentas individuales, permisos adecuados, bloqueo de pantalla y protección actualizada.</li>
+                            <li><strong>Pruebas y entrega:</strong> comprobar audio, cámara, periféricos, conexión y aplicaciones; explicar al usuario las funciones básicas.</li>
+                        </ul>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Configuración estándar e inventario</h3>
+                        <p>En una organización, una configuración estándar o línea base permite preparar equipos de forma coherente y facilita el soporte. Antes de aplicar cambios, registra el identificador del equipo, su modelo, sistema operativo, estado de garantía y usuario responsable.</p>
+                        <ul>
+                            <li>Define qué sistema, actualizaciones, aplicaciones y ajustes son necesarios para cada perfil de trabajo.</li>
+                            <li>Usa instaladores y controladores obtenidos de fuentes oficiales; comprueba modelo, arquitectura y compatibilidad.</li>
+                            <li>Separa los datos del usuario de los archivos temporales de instalación y respeta las políticas de licencias.</li>
+                            <li>Documenta excepciones aprobadas y conserva una forma de volver a la configuración anterior cuando sea posible.</li>
+                        </ul>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Validación después de configurar</h3>
+                        <p>Una instalación correcta no se confirma solo porque el equipo encienda. Comprueba el resultado desde la perspectiva del usuario y registra qué se probó.</p>
+                        <ul>
+                            <li>Reinicia y verifica que el sistema complete su inicio sin alertas pendientes ni actualizaciones interrumpidas.</li>
+                            <li>Prueba una tarea real en cada aplicación prioritaria y confirma que los archivos se abren en el formato esperado.</li>
+                            <li>Comprueba red, impresión y periféricos con los permisos autorizados; no uses cuentas compartidas para hacer las pruebas.</li>
+                            <li>Confirma que las copias y la sincronización funcionen según la política, y explica al usuario dónde guardar la información.</li>
+                            <li>Registra fecha, responsable, versión del sistema, aplicaciones instaladas y resultados, sin anotar contraseñas.</li>
+                        </ul>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Documentación y entrega</h3>
+                        <p>Al finalizar, documenta el equipo, los programas instalados y los ajustes realizados. Evita compartir contraseñas y conserva la información de configuración de forma segura.</p>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Cuentas, red y seguridad</h3>
+                        <ul>
+                            <li>Crea una cuenta para cada usuario y asigna solo los permisos necesarios para su trabajo.</li>
+                            <li>Usa una cuenta estándar para las actividades diarias; reserva las tareas administrativas para personal autorizado.</li>
+                            <li>Conecta el equipo a redes autorizadas y confirma que se aplican las medidas de seguridad requeridas.</li>
+                            <li>Configura bloqueo de pantalla, actualizaciones automáticas cuando estén permitidas y protección contra software malicioso.</li>
+                            <li>No guardes contraseñas en lugares visibles ni compartas credenciales entre varias personas.</li>
+                        </ul>
+                    </section>
+                    <section class="bloque-buscable">
+                        <h3>Lista de comprobación antes de entregar</h3>
+                        <ul>
+                            <li>El sistema inicia sin errores y tiene las actualizaciones y controladores compatibles.</li>
+                            <li>La conexión, el audio, la cámara, la pantalla y los periféricos funcionan correctamente.</li>
+                            <li>Las aplicaciones solicitadas abren y los permisos corresponden al usuario.</li>
+                            <li>El usuario conoce cómo iniciar sesión, guardar sus archivos y solicitar soporte.</li>
+                            <li>Los datos de configuración quedan registrados sin incluir contraseñas en texto visible.</li>
+                        </ul>
+                    </section>
+                    <section class="quiz" aria-labelledby="quiz-configuracion">
+                        <h3 id="quiz-configuracion">Comprueba lo aprendido</h3>
+                        <form class="cuestionario" data-respuestas="b,a,c,b,a">
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Para las tareas diarias conviene usar una cuenta individual con los permisos necesarios y limitados.">
+                                <legend>1. ¿Qué tipo de cuenta conviene usar para las tareas diarias?</legend>
+                                <label><input type="radio" name="quiz-configuracion-1" value="a" required> Una cuenta administrativa compartida por todos.</label>
+                                <label><input type="radio" name="quiz-configuracion-1" value="b"> Una cuenta personal con permisos necesarios y limitados.</label>
+                                <label><input type="radio" name="quiz-configuracion-1" value="c"> Una cuenta sin contraseña.</label>
+                            </fieldset>
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Obtén controladores de fuentes oficiales y confirma que sean compatibles con el modelo y sistema del equipo.">
+                                <legend>2. ¿De dónde conviene obtener los controladores de un equipo?</legend>
+                                <label><input type="radio" name="quiz-configuracion-2" value="a" required> De la página oficial del fabricante, verificando el modelo y la compatibilidad.</label>
+                                <label><input type="radio" name="quiz-configuracion-2" value="b"> De cualquier sitio que ofrezca una descarga rápida.</label>
+                                <label><input type="radio" name="quiz-configuracion-2" value="c"> De archivos enviados por desconocidos.</label>
+                            </fieldset>
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="La configuración se valida probando las aplicaciones, la red y los periféricos que la persona realmente utilizará.">
+                                <legend>3. Después de configurar un equipo, ¿cómo se comprueba que está listo?</legend>
+                                <label><input type="radio" name="quiz-configuracion-3" value="a" required> Confirmando solamente que encienda.</label>
+                                <label><input type="radio" name="quiz-configuracion-3" value="b"> Eliminando las cuentas individuales para simplificar el inicio.</label>
+                                <label><input type="radio" name="quiz-configuracion-3" value="c"> Probando las tareas, aplicaciones y periféricos necesarios.</label>
+                            </fieldset>
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Las cuentas individuales y los permisos limitados ayudan a proteger el equipo y permiten asignar responsabilidades.">
+                                <legend>4. ¿Qué práctica mejora la seguridad de las cuentas?</legend>
+                                <label><input type="radio" name="quiz-configuracion-4" value="a" required> Compartir una misma contraseña entre todos los usuarios.</label>
+                                <label><input type="radio" name="quiz-configuracion-4" value="b"> Crear cuentas individuales y conceder solo los permisos necesarios.</label>
+                                <label><input type="radio" name="quiz-configuracion-4" value="c"> Dejar la sesión abierta para evitar bloqueos.</label>
+                            </fieldset>
+                            <fieldset class="pregunta-quiz" data-retroalimentacion="Documenta sistema, aplicaciones y ajustes, pero nunca guardes contraseñas en texto visible.">
+                                <legend>5. ¿Qué información debe incluir el registro de configuración?</legend>
+                                <label><input type="radio" name="quiz-configuracion-5" value="a" required> El equipo, las aplicaciones y los ajustes realizados, sin contraseñas.</label>
+                                <label><input type="radio" name="quiz-configuracion-5" value="b"> Las contraseñas de cada usuario en texto visible.</label>
+                                <label><input type="radio" name="quiz-configuracion-5" value="c"> Únicamente el color de la carcasa.</label>
+                            </fieldset>
+                            <button type="submit">Calificar cuestionario</button>
+                            <button type="reset">Reiniciar cuestionario</button>
+                            <p class="resultado-quiz" aria-live="polite"></p>
+                        </form>
+                    </section>
+                </article>
+            </div>
+            <nav class="navegacion-tema" aria-label="Navegación entre temas">
+                <a href="#infraestructura">Anterior: Infraestructura</a>
+                <a class="inicio-link" href="#inicio">Volver a Inicio</a>
+                <a href="#simuladores">Siguiente: Simulador de ensamble</a>
+            </nav>
+        </section>
+
+        <section class="pagina pagina-simuladores" id="simuladores" aria-labelledby="titulo-simuladores">
+            <div class="temas">
+                <article>
+                    <span class="numero" aria-hidden="true">3D</span>
+                    <h2 id="titulo-simuladores">Simulador de ensamble</h2>
+                    <p>Practica el ensamblaje, la orientación de componentes y el diagnóstico de fallas en modelos 3D de computador, portátil e impresora.</p>
+
+                    <div class="simulador-integrado">
+                        <iframe src="simulador-ensamblaje-3d.html" title="Simulador 3D de ensamblaje de computador, portátil e impresora" loading="lazy" sandbox="allow-scripts allow-downloads"></iframe>
+                    </div>
+                </article>
+            </div>
+            <nav class="navegacion-tema" aria-label="Navegación del laboratorio">
+                <a href="#configuracion">Anterior: Configuración</a>
+                <a class="inicio-link" href="#inicio">Volver a Inicio</a>
+            </nav>
+        </section>
+    </main>
+
+    <section class="casilla-opiniones" aria-labelledby="titulo-opiniones">
+        <h2 id="titulo-opiniones">Opiniones y sugerencias</h2>
+        <p>Cuéntanos qué te pareció el material o qué tema te gustaría ver mejorado. Las opiniones solo aparecen en esta página mientras permanezca abierta; no se envían ni se guardan.</p>
+        <form id="formulario-opiniones" class="formulario-opiniones">
+            <label for="texto-opinion">Tu opinión</label>
+            <textarea id="texto-opinion" name="opinion" minlength="3" maxlength="500" required placeholder="Escribe aquí tu comentario (máximo 500 caracteres)"></textarea>
+            <button type="submit">Agregar opinión</button>
+            <p id="estado-opiniones" class="estado-opiniones" role="status" aria-live="polite"></p>
+        </form>
+        <ul id="lista-opiniones" class="lista-opiniones" aria-label="Opiniones agregadas en esta página"></ul>
+    </section>
+
+    <footer>
+        <p>Aprender tecnología también significa utilizarla de manera responsable y cuidar los recursos.</p>
+    </footer>
+    <script>
+        function esCampoEditable(elemento) {
+            return elemento instanceof Element
+                && Boolean(elemento.closest("input, textarea, select, [contenteditable='true']"));
+        }
+
+        document.addEventListener("copy", function (evento) {
+            if (!esCampoEditable(evento.target)) {
+                evento.preventDefault();
+            }
+        });
+
+        document.addEventListener("contextmenu", function (evento) {
+            if (!esCampoEditable(evento.target)) {
+                evento.preventDefault();
+            }
+        });
+
+        const paginas = document.querySelectorAll(".pagina");
+        const enlacesMenu = document.querySelectorAll(".opciones a[data-pagina]");
+        const menu = document.querySelector(".menu");
+        const controlTema = document.getElementById("control-tema");
+        const fechaHora = document.getElementById("fecha-hora");
+        const formatoFecha = new Intl.DateTimeFormat("es-CO", {
+            weekday: "short",
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        });
+        const formatoHora = new Intl.DateTimeFormat("es-CO", {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+        });
+
+        function actualizarFechaHora() {
+            const ahora = new Date();
+            fechaHora.textContent = formatoFecha.format(ahora) + " · " + formatoHora.format(ahora);
+        }
+
+        actualizarFechaHora();
+        window.setInterval(actualizarFechaHora, 30000);
+
+        function normalizar(texto) {
+            return texto
+                .toLocaleLowerCase("es")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function mostrarPagina(id) {
+            const paginaActiva = document.getElementById(id) ? id : "inicio";
+
+            paginas.forEach(function (pagina) {
+                const activa = pagina.id === paginaActiva;
+                pagina.classList.toggle("activa", activa);
+                pagina.setAttribute("aria-hidden", String(!activa));
+            });
+
+            enlacesMenu.forEach(function (enlace) {
+                if (enlace.dataset.pagina === paginaActiva) {
+                    enlace.setAttribute("aria-current", "page");
+                } else {
+                    enlace.removeAttribute("aria-current");
+                }
+            });
+
+            menu.open = false;
+            window.scrollTo(0, 0);
+        }
+
+        function actualizarPaginaDesdeHash() {
+            mostrarPagina(window.location.hash.slice(1) || "inicio");
+        }
+
+        function activarPestanaOffice(pestana, enfocar) {
+            const listaPestanas = pestana.closest('[role="tablist"]');
+            const pagina = pestana.closest(".pagina");
+
+            listaPestanas.querySelectorAll('[role="tab"]').forEach(function (otraPestana) {
+                const activa = otraPestana === pestana;
+                otraPestana.setAttribute("aria-selected", String(activa));
+                otraPestana.tabIndex = activa ? 0 : -1;
+            });
+
+            pagina.querySelectorAll(".panel-aplicacion").forEach(function (panel) {
+                panel.hidden = panel.id !== pestana.getAttribute("aria-controls");
+            });
+
+            if (enfocar) {
+                pestana.focus();
+            }
+        }
+
+        document.querySelectorAll(".pestana-office").forEach(function (pestana) {
+            pestana.addEventListener("click", function () {
+                activarPestanaOffice(pestana, false);
+            });
+
+            pestana.addEventListener("keydown", function (evento) {
+                const pestanas = Array.from(pestana.closest('[role="tablist"]').querySelectorAll('[role="tab"]'));
+                const indice = pestanas.indexOf(pestana);
+                let siguienteIndice = indice;
+
+                if (evento.key === "ArrowRight") {
+                    siguienteIndice = (indice + 1) % pestanas.length;
+                } else if (evento.key === "ArrowLeft") {
+                    siguienteIndice = (indice - 1 + pestanas.length) % pestanas.length;
+                } else if (evento.key === "Home") {
+                    siguienteIndice = 0;
+                } else if (evento.key === "End") {
+                    siguienteIndice = pestanas.length - 1;
+                } else {
+                    return;
+                }
+
+                evento.preventDefault();
+                activarPestanaOffice(pestanas[siguienteIndice], true);
+            });
+        });
+
+        const botonesEquipo = document.querySelectorAll(".selector-equipo");
+        const ilustracionesEquipo = document.querySelectorAll(".diagrama-equipo");
+        const detalleParte = document.getElementById("detalle-parte");
+
+        botonesEquipo.forEach(function (boton) {
+            boton.addEventListener("click", function () {
+                const equipo = boton.dataset.equipo;
+
+                botonesEquipo.forEach(function (otroBoton) {
+                    otroBoton.setAttribute("aria-pressed", String(otroBoton === boton));
+                });
+
+                ilustracionesEquipo.forEach(function (ilustracion) {
+                    const activa = ilustracion.dataset.ilustracion === equipo;
+                    if (activa) {
+                        ilustracion.removeAttribute("hidden");
+                    } else {
+                        ilustracion.setAttribute("hidden", "");
+                    }
+                    ilustracion.querySelectorAll(".parte-interactiva").forEach(function (parte) {
+                        parte.setAttribute("aria-pressed", "false");
+                    });
+                });
+
+                detalleParte.textContent = "Explora los puntos numerados del equipo seleccionado.";
+            });
+        });
+
+        document.querySelectorAll(".parte-interactiva").forEach(function (parte) {
+            parte.setAttribute("aria-pressed", "false");
+
+            function mostrarDetalle() {
+                const ilustracion = parte.closest(".diagrama-equipo");
+
+                ilustracion.querySelectorAll(".parte-interactiva").forEach(function (otraParte) {
+                    otraParte.setAttribute("aria-pressed", String(otraParte === parte));
+                });
+                detalleParte.textContent = parte.dataset.descripcion;
+            }
+
+            parte.addEventListener("click", mostrarDetalle);
+            parte.addEventListener("keydown", function (evento) {
+                if (evento.key === "Enter" || evento.key === " ") {
+                    evento.preventDefault();
+                    mostrarDetalle();
+                }
+            });
+        });
+
+        const formularioOpiniones = document.getElementById("formulario-opiniones");
+        formularioOpiniones.addEventListener("submit", function (evento) {
+            evento.preventDefault();
+            const campoOpinion = document.getElementById("texto-opinion");
+            const listaOpiniones = document.getElementById("lista-opiniones");
+            const estadoOpiniones = document.getElementById("estado-opiniones");
+            const opinion = campoOpinion.value.trim();
+
+            if (opinion.length < 3) {
+                estadoOpiniones.textContent = "Escribe una opinión de al menos 3 caracteres.";
+                campoOpinion.focus();
+                return;
+            }
+
+            const elementoOpinion = document.createElement("li");
+            elementoOpinion.textContent = opinion;
+            listaOpiniones.appendChild(elementoOpinion);
+            campoOpinion.value = "";
+            estadoOpiniones.textContent = "Opinión agregada en esta página. No se envió ni se guardó.";
+        });
+
+        const rompecabezasRed = document.querySelector(".rompecabezas-red");
+        if (rompecabezasRed) {
+            const piezasRed = Array.from(rompecabezasRed.querySelectorAll(".pieza-rompecabezas"));
+            const zonasRed = Array.from(rompecabezasRed.querySelectorAll(".zona-rompecabezas"));
+            const estadoRompecabezas = rompecabezasRed.querySelector("#estado-rompecabezas");
+            const informacionPieza = rompecabezasRed.querySelector("#informacion-pieza-red");
+            const resumenRompecabezas = rompecabezasRed.querySelector("#resumen-rompecabezas-red");
+            const detalleEvaluacion = rompecabezasRed.querySelector("#detalle-evaluacion-red");
+            const ubicaciones = Object.create(null);
+            let piezaSeleccionada = null;
+            let zonaOrigenSeleccionada = null;
+
+            function limpiarEvaluacion() {
+                resumenRompecabezas.textContent = "";
+                detalleEvaluacion.replaceChildren();
+                zonasRed.forEach(function (zona) {
+                    zona.classList.remove("evaluada-correcta", "evaluada-incorrecta");
+                });
+            }
+
+            function actualizarTablero() {
+                piezasRed.forEach(function (pieza) {
+                    pieza.hidden = Object.values(ubicaciones).includes(pieza.dataset.pieza);
+                    pieza.setAttribute("aria-pressed", String(pieza.dataset.pieza === piezaSeleccionada));
+                });
+
+                zonasRed.forEach(function (zona) {
+                    const piezaEnZona = ubicaciones[zona.dataset.zona];
+                    const nombrePieza = piezasRed.find(function (pieza) {
+                        return pieza.dataset.pieza === piezaEnZona;
+                    });
+
+                    zona.querySelector(".ocupacion-zona").textContent = nombrePieza
+                        ? nombrePieza.textContent.trim()
+                        : "Arrastra o elige una pieza";
+                    zona.classList.toggle("ocupada", Boolean(nombrePieza));
+                    zona.setAttribute(
+                        "aria-label",
+                        zona.dataset.etiqueta + (nombrePieza
+                            ? ": contiene " + nombrePieza.textContent.trim()
+                            : ": espacio vacío")
+                    );
+                    zona.classList.toggle(
+                        "pieza-seleccionada",
+                        zona.dataset.zona === zonaOrigenSeleccionada
+                    );
+                });
+            }
+
+            function mostrarInformacion(pieza) {
+                informacionPieza.textContent = pieza.textContent.trim() + ": " + pieza.dataset.informacion;
+            }
+
+            function colocarPieza(idPieza, idZona) {
+                const pieza = piezasRed.find(function (elemento) {
+                    return elemento.dataset.pieza === idPieza;
+                });
+
+                if (!pieza || !zonasRed.some(function (zona) { return zona.dataset.zona === idZona; })) {
+                    return;
+                }
+
+                const origen = Object.keys(ubicaciones).find(function (zona) {
+                    return ubicaciones[zona] === idPieza;
+                }) || zonaOrigenSeleccionada;
+                const piezaDesplazada = ubicaciones[idZona];
+
+                if (origen === idZona) {
+                    piezaSeleccionada = null;
+                    zonaOrigenSeleccionada = null;
+                    actualizarTablero();
+                    estadoRompecabezas.textContent = pieza.textContent.trim() + " permanece en esta casilla.";
+                    return;
+                }
+
+                if (origen) {
+                    if (piezaDesplazada) {
+                        ubicaciones[origen] = piezaDesplazada;
+                    } else {
+                        delete ubicaciones[origen];
+                    }
+                }
+                ubicaciones[idZona] = idPieza;
+                piezaSeleccionada = null;
+                zonaOrigenSeleccionada = null;
+                limpiarEvaluacion();
+                actualizarTablero();
+                const zonaDestino = zonasRed.find(function (zona) {
+                    return zona.dataset.zona === idZona;
+                });
+                estadoRompecabezas.textContent = "Colocaste " + pieza.textContent.trim() + " en "
+                    + zonaDestino.dataset.etiqueta + (origen && piezaDesplazada
+                        ? "; las piezas intercambiaron sus casillas."
+                        : piezaDesplazada
+                            ? "; la pieza que estaba aquí volvió a la bandeja."
+                            : ".");
+                mostrarInformacion(pieza);
+            }
+
+            piezasRed.forEach(function (pieza) {
+                pieza.addEventListener("click", function () {
+                    piezaSeleccionada = piezaSeleccionada === pieza.dataset.pieza ? null : pieza.dataset.pieza;
+                    zonaOrigenSeleccionada = null;
+                    limpiarEvaluacion();
+                    actualizarTablero();
+
+                    if (piezaSeleccionada) {
+                        estadoRompecabezas.textContent = "Seleccionaste " + pieza.textContent.trim()
+                            + ". Ahora elige una zona del tablero.";
+                        mostrarInformacion(pieza);
+                    } else {
+                        estadoRompecabezas.textContent = "Selección cancelada. Elige una pieza para continuar.";
+                    }
+                });
+
+                pieza.addEventListener("dragstart", function (evento) {
+                    piezaSeleccionada = pieza.dataset.pieza;
+                    zonaOrigenSeleccionada = null;
+                    evento.dataTransfer.setData("text/plain", pieza.dataset.pieza);
+                    evento.dataTransfer.effectAllowed = "move";
+                    actualizarTablero();
+                    mostrarInformacion(pieza);
+                });
+            });
+
+            zonasRed.forEach(function (zona) {
+                zona.addEventListener("click", function () {
+                    if (piezaSeleccionada) {
+                        colocarPieza(piezaSeleccionada, zona.dataset.zona);
+                        return;
+                    }
+
+                    const idPieza = ubicaciones[zona.dataset.zona];
+                    const pieza = piezasRed.find(function (elemento) {
+                        return elemento.dataset.pieza === idPieza;
+                    });
+
+                    if (pieza) {
+                        piezaSeleccionada = idPieza;
+                        zonaOrigenSeleccionada = zona.dataset.zona;
+                        limpiarEvaluacion();
+                        actualizarTablero();
+                        estadoRompecabezas.textContent = "Seleccionaste " + pieza.textContent.trim()
+                            + " en esta casilla. Elige otra para moverla o intercambiarla sin perder piezas.";
+                        mostrarInformacion(pieza);
+                    } else {
+                        estadoRompecabezas.textContent = "Selecciona una pieza y luego elige dónde ubicarla.";
+                    }
+                });
+
+                zona.addEventListener("dragover", function (evento) {
+                    evento.preventDefault();
+                    zona.classList.add("arrastre-activo");
+                    evento.dataTransfer.dropEffect = "move";
+                });
+
+                zona.addEventListener("dragleave", function () {
+                    zona.classList.remove("arrastre-activo");
+                });
+
+                zona.addEventListener("drop", function (evento) {
+                    evento.preventDefault();
+                    zona.classList.remove("arrastre-activo");
+                    colocarPieza(evento.dataTransfer.getData("text/plain"), zona.dataset.zona);
+                });
+            });
+
+            rompecabezasRed.querySelector("#evaluar-rompecabezas-red").addEventListener("click", function () {
+                let correctas = 0;
+                let malUbicadas = 0;
+                let sinUbicar = 0;
+                detalleEvaluacion.replaceChildren();
+
+                piezasRed.forEach(function (pieza) {
+                    const idZona = Object.keys(ubicaciones).find(function (zona) {
+                        return ubicaciones[zona] === pieza.dataset.pieza;
+                    });
+                    const elemento = document.createElement("li");
+
+                    if (!idZona) {
+                        sinUbicar++;
+                        elemento.textContent = pieza.textContent.trim() + ": sin ubicar; colócala en "
+                            + pieza.dataset.destino + ". " + pieza.dataset.informacion;
+                    } else if (idZona === pieza.dataset.pieza) {
+                        correctas++;
+                        elemento.textContent = pieza.textContent.trim() + ": bien ubicada en "
+                            + pieza.dataset.destino + ". " + pieza.dataset.informacion;
+                    } else {
+                        malUbicadas++;
+                        const zonaActual = zonasRed.find(function (zona) {
+                            return zona.dataset.zona === idZona;
+                        });
+                        elemento.textContent = pieza.textContent.trim() + ": mal ubicada en "
+                            + zonaActual.dataset.etiqueta + "; debería ir en " + pieza.dataset.destino
+                            + ". " + pieza.dataset.informacion;
+                    }
+
+                    detalleEvaluacion.appendChild(elemento);
+                });
+
+                zonasRed.forEach(function (zona) {
+                    const idPieza = ubicaciones[zona.dataset.zona];
+                    zona.classList.toggle("evaluada-correcta", Boolean(idPieza) && idPieza === zona.dataset.zona);
+                    zona.classList.toggle("evaluada-incorrecta", Boolean(idPieza) && idPieza !== zona.dataset.zona);
+                });
+
+                resumenRompecabezas.textContent = "Bien ubicadas: " + correctas + " de " + piezasRed.length
+                    + ". Mal ubicadas: " + malUbicadas + ". Sin ubicar: " + sinUbicar + ".";
+                estadoRompecabezas.textContent = "Evaluación completada. Revisa el resultado y la información de cada pieza.";
+            });
+
+            rompecabezasRed.querySelector("#reiniciar-rompecabezas-red").addEventListener("click", function () {
+                Object.keys(ubicaciones).forEach(function (zona) {
+                    delete ubicaciones[zona];
+                });
+                piezaSeleccionada = null;
+                zonaOrigenSeleccionada = null;
+                limpiarEvaluacion();
+                actualizarTablero();
+                estadoRompecabezas.textContent = "Rompecabezas reiniciado. Organiza la conexión desde Internet, pasando por el router, hasta los equipos.";
+                informacionPieza.textContent = "Selecciona una pieza para conocer su función en el diagrama.";
+            });
+
+            actualizarTablero();
+        }
+
+        document.querySelectorAll(".buscador-seccion").forEach(function (buscador) {
+            const pagina = buscador.closest(".pagina");
+            const bloques = pagina.querySelectorAll(".bloque-buscable");
+            const estado = pagina.querySelector(".estado-busqueda");
+
+            buscador.addEventListener("input", function () {
+                const palabraClave = normalizar(buscador.value.trim());
+                let coincidencias = 0;
+
+                bloques.forEach(function (bloque) {
+                    const coincide = palabraClave === ""
+                        || normalizar(bloque.textContent).includes(palabraClave);
+                    bloque.hidden = !coincide;
+
+                    if (coincide) {
+                        coincidencias++;
+                    }
+                });
+
+                if (palabraClave !== "") {
+                    const primerBloqueEncontrado = Array.from(bloques).find(function (bloque) {
+                        return !bloque.hidden && bloque.closest(".panel-aplicacion");
+                    });
+
+                    if (primerBloqueEncontrado) {
+                        const panel = primerBloqueEncontrado.closest(".panel-aplicacion");
+                        const pestana = pagina.querySelector('.pestana-office[aria-controls="' + panel.id + '"]');
+
+                        if (pestana) {
+                            activarPestanaOffice(pestana, false);
+                        }
+                    }
+                }
+
+                if (palabraClave === "") {
+                    estado.textContent = "Escribe una palabra para buscar en este tema.";
+                } else if (coincidencias === 0) {
+                    estado.textContent = "No se encontró información relacionada en este tema.";
+                } else {
+                    estado.textContent = "Bloques de información encontrados: " + coincidencias + ".";
+                }
+            });
+        });
+
+        enlacesMenu.forEach(function (enlace) {
+            enlace.addEventListener("click", function () {
+                mostrarPagina(enlace.dataset.pagina);
+            });
+        });
+
+        window.addEventListener("hashchange", actualizarPaginaDesdeHash);
+        actualizarPaginaDesdeHash();
+
+        controlTema.addEventListener("click", function () {
+            const modoOscuroActivo = document.body.classList.toggle("tema-oscuro");
+            controlTema.setAttribute("aria-pressed", String(modoOscuroActivo));
+            controlTema.textContent = modoOscuroActivo ? "Activar modo claro" : "Activar modo oscuro";
+        });
+
+        document.querySelectorAll(".cuestionario").forEach(function (cuestionario) {
+            cuestionario.addEventListener("reset", function () {
+                cuestionario.querySelector(".resultado-quiz").textContent = "";
+            });
+
+            cuestionario.addEventListener("submit", function (evento) {
+                evento.preventDefault();
+                const resultado = cuestionario.querySelector(".resultado-quiz");
+                const respuestas = cuestionario.dataset.respuestas;
+
+                if (respuestas) {
+                    const respuestasCorrectas = respuestas.split(",");
+                    const preguntas = Array.from(cuestionario.querySelectorAll(".pregunta-quiz"));
+                    const incorrectas = [];
+                    let correctas = 0;
+
+                    preguntas.forEach(function (pregunta, indice) {
+                        const respuesta = pregunta.querySelector("input[type='radio']:checked");
+                        if (respuesta && respuesta.value === respuestasCorrectas[indice]) {
+                            correctas++;
+                        } else {
+                            const explicacion = pregunta.dataset.retroalimentacion;
+                            if (explicacion) {
+                                incorrectas.push("Pregunta " + (indice + 1) + ": " + explicacion);
+                            }
+                        }
+                    });
+
+                    resultado.textContent = "Resultado: " + correctas + " de " + preguntas.length
+                        + " respuestas correctas."
+                        + (incorrectas.length ? " " + incorrectas.join(" ") : " ¡Excelente trabajo!");
+                } else {
+                    const respuesta = cuestionario.querySelector("input[type='radio']:checked");
+
+                    if (!respuesta) {
+                        resultado.textContent = "Selecciona una respuesta antes de continuar.";
+                    } else if (respuesta.value === cuestionario.dataset.respuesta) {
+                        resultado.textContent = "¡Correcto! Has comprendido la idea principal.";
+                    } else {
+                        resultado.textContent = "Esa no es la respuesta. Revisa el tema e inténtalo de nuevo.";
+                    }
+                }
+            });
+        });
+    </script>
+    <script type="module">
+        const estadoContador = document.getElementById("estado-contador");
+        const visitantesConectados = document.getElementById("visitantes-conectados");
+        const visitasAcumuladas = document.getElementById("visitas-acumuladas");
+        const firebaseConfig = {
+            apiKey: "AIzaSyCgwKgt-R4I4VehuDxenq3Bb69oF7coGJY",
+            authDomain: "competencias-7f468.firebaseapp.com",
+            databaseURL: "https://competencias-7f468-default-rtdb.firebaseio.com",
+            projectId: "competencias-7f468",
+            appId: "1:440272469091:web:01e29888e61f5fe3c7cc56"
+        };
+        const configuracionLista = Object.values(firebaseConfig).every(function (valor) {
+            return valor.trim() !== "" && !valor.includes("PEGA_AQUI");
+        });
+
+        function mostrarErrorContador(mensaje, error) {
+            console.error("Error en el contador de visitantes:", error);
+            estadoContador.textContent = mensaje;
+        }
+
+        if (!configuracionLista) {
+            estadoContador.textContent = "Falta conectar el contador con tu proyecto de Firebase.";
+        } else {
+            try {
+                const [appSdk, authSdk, databaseSdk] = await Promise.all([
+                    import("https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js"),
+                    import("https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js"),
+                    import("https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js")
+                ]);
+                const app = appSdk.initializeApp(firebaseConfig);
+                const auth = authSdk.getAuth(app);
+                const database = databaseSdk.getDatabase(app);
+                const sesion = await authSdk.signInAnonymously(auth);
+                const referenciaSesion = databaseSdk.push(
+                    databaseSdk.ref(database, "presence/" + sesion.user.uid)
+                );
+
+                databaseSdk.onValue(
+                    databaseSdk.ref(database, "presence"),
+                    function (snapshot) {
+                        let cantidad = 0;
+                        snapshot.forEach(function (usuario) {
+                            const sesiones = usuario.val();
+                            if (sesiones && typeof sesiones === "object") {
+                                cantidad += Object.keys(sesiones).length;
+                            }
+                        });
+                        visitantesConectados.textContent = new Intl.NumberFormat("es-CO").format(cantidad);
+                    },
+                    function (error) {
+                        mostrarErrorContador("No se pudo leer la presencia; revisa las reglas de Firebase.", error);
+                    }
+                );
+
+                databaseSdk.onValue(
+                    databaseSdk.ref(database, ".info/connected"),
+                    async function (snapshot) {
+                        if (snapshot.val() !== true) {
+                            visitantesConectados.textContent = "—";
+                            estadoContador.textContent = "Conectando con Firebase…";
+                            return;
+                        }
+
+                        try {
+                            await databaseSdk.onDisconnect(referenciaSesion).remove();
+                            await databaseSdk.set(referenciaSesion, true);
+                            estadoContador.textContent = "Contador conectado en tiempo real.";
+                        } catch (error) {
+                            mostrarErrorContador("No se pudo registrar la conexión; revisa las reglas de presencia.", error);
+                        }
+                    },
+                    function (error) {
+                        mostrarErrorContador("No se pudo comprobar la conexión con Firebase.", error);
+                    }
+                );
+
+                const referenciaVisitas = databaseSdk.ref(database, "stats/visits");
+                databaseSdk.onValue(
+                    referenciaVisitas,
+                    function (snapshot) {
+                        const total = snapshot.val();
+                        visitasAcumuladas.textContent = new Intl.NumberFormat("es-CO").format(
+                            typeof total === "number" ? total : 0
+                        );
+                    },
+                    function (error) {
+                        mostrarErrorContador("No se pudo leer el total; revisa las reglas de Firebase.", error);
+                    }
+                );
+
+                const resultadoVisita = await databaseSdk.runTransaction(referenciaVisitas, function (total) {
+                    return (typeof total === "number" ? total : 0) + 1;
+                });
+
+                if (!resultadoVisita.committed) {
+                    throw new Error("Firebase no confirmó el registro de esta visita.");
+                }
+            } catch (error) {
+                mostrarErrorContador(
+                    "No se pudo conectar. Verifica la configuración, la autenticación y las reglas de Firebase.",
+                    error
+                );
+            }
+        }
+    </script>
+</body>
+</html>
