@@ -19,6 +19,19 @@
       --warning: #f59e0b;
     }
 
+    body.light-theme {
+      --bg-dark: #eef4fb;
+      --panel-bg: #ffffff;
+      --panel-soft: #f2f6fb;
+      --accent: #b42338;
+      --accent-hover: #921c2b;
+      --text-main: #202b3a;
+      --text-muted: #526174;
+      --border: #c9d4e2;
+      --success: #18743a;
+      --warning: #f2c14e;
+    }
+
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
 
     body {
@@ -69,12 +82,13 @@
     }
 
     .device-btn {
-      padding: 6px 12px;
+      min-height: 44px;
+      padding: 8px 12px;
       border-radius: 7px;
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -92,7 +106,7 @@
       padding: 6px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
     }
 
@@ -134,11 +148,21 @@
     .home-link:hover,
     .home-link:focus-visible {
       border-color: var(--accent);
+      background: var(--accent);
       color: #fff;
       transform: translateY(-1px);
     }
 
+    button { min-height: 44px; font-size: 14px; }
     button:hover { border-color: var(--accent); transform: translateY(-1px); }
+    button:focus-visible,
+    a:focus-visible,
+    .tab:focus-visible,
+    .part-item:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
     button.diag-active { background: var(--warning); border-color: var(--warning); color: #140f11; }
     button.btn-report { background: #223828; border-color: var(--success); color: #7ee787; }
@@ -151,9 +175,17 @@
       overflow-x: auto;
     }
 
+    body.light-theme .tabs { background: #e4ebf4; }
+
     .tab {
-      padding: 11px 18px;
-      font-size: 12.5px;
+      flex: 0 0 auto;
+      min-height: 48px;
+      padding: 12px 18px;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      font-size: 14px;
       font-weight: 600;
       color: var(--text-muted);
       border-bottom: 3px solid transparent;
@@ -207,15 +239,63 @@
 
     .workspace {
       display: grid;
-      grid-template-columns: 285px 1fr 275px;
+      grid-template-columns: 285px minmax(0, 1fr) 275px;
       gap: 14px;
       padding: 14px;
       flex: 1;
     }
 
+    .workspace > * { min-width: 0; }
+
+    .mission-guide {
+      margin: 12px 14px 0;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: var(--panel-bg);
+      color: var(--text-main);
+    }
+
+    .mission-guide summary {
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mission-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      margin: 10px 0;
+      padding-left: 24px;
+    }
+
+    .mission-steps li { padding-left: 2px; }
+
+    .mission-mode-help {
+      margin: 8px 0 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .safety-note {
+      margin: 8px 0 0;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.18);
+      font-weight: 700;
+    }
+
     @media (max-width: 1024px) {
-      .workspace { grid-template-columns: 1fr; }
+      .workspace { grid-template-columns: minmax(0, 1fr); }
       #viewport3d { height: 420px !important; }
+    }
+
+    @media (max-width: 360px) {
+      header { padding: 12px; }
+      .device-selector { flex-wrap: wrap; max-width: 100%; }
+      .device-btn { flex: 1 1 88px; padding: 8px 6px; }
     }
 
     .card {
@@ -229,9 +309,8 @@
 
     .card h3 {
       margin: 0 0 10px 0;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
+      font-size: 15px;
+      letter-spacing: 0.2px;
       color: var(--accent);
       display: flex;
       justify-content: space-between;
@@ -246,12 +325,13 @@
 
     .search-box input {
       width: 100%;
-      padding: 8px 30px 8px 11px;
+      min-height: 46px;
+      padding: 9px 32px 9px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg-dark);
       color: var(--text-main);
-      font-size: 12.5px;
+      font-size: 14px;
       outline: none;
       transition: 0.2s;
     }
@@ -284,6 +364,7 @@
       background: var(--panel-soft);
       border: 1px solid var(--border);
       border-radius: 10px;
+      min-height: 60px;
       padding: 10px;
       cursor: pointer;
       display: flex;
@@ -303,6 +384,18 @@
       opacity: 0.42;
       pointer-events: none;
       text-decoration: line-through;
+    }
+
+    .part-name {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .part-meaning {
+      margin-top: 3px;
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.35;
     }
 
     .part-icon {
@@ -327,12 +420,18 @@
       flex-direction: column;
     }
 
+    body.light-theme .viewport-wrapper {
+      background: radial-gradient(circle at center, #ffffff 0%, #e8eff8 100%);
+    }
+
     #viewport3d {
       width: 100%;
       height: 100%;
       min-height: 490px;
       cursor: grab;
     }
+
+    #viewport3d canvas { display: block; max-width: 100%; }
 
     #viewport3d:active { cursor: grabbing; }
 
@@ -349,8 +448,13 @@
     .camera-bar button {
       background: rgba(20, 15, 17, 0.85);
       backdrop-filter: blur(6px);
-      font-size: 11px;
-      padding: 6px 10px;
+      font-size: 13px;
+      padding: 7px 11px;
+    }
+
+    body.light-theme .camera-bar button {
+      background: rgba(255, 255, 255, 0.94);
+      color: #202b3a;
     }
 
     .viewport-hint {
@@ -358,16 +462,21 @@
       bottom: 12px;
       left: 12px;
       right: 12px;
-      background: rgba(20, 15, 17, 0.88);
+      background: rgba(20, 15, 17, 0.92);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 12px;
-      font-size: 12px;
+      font-size: 13px;
       color: var(--text-muted);
       display: flex;
       justify-content: space-between;
       align-items: center;
       pointer-events: none;
+    }
+
+    body.light-theme .viewport-hint {
+      background: rgba(255, 255, 255, 0.94);
+      color: #34445a;
     }
 
     .inspector {
@@ -386,6 +495,8 @@
       overflow: hidden;
     }
 
+    body.light-theme .preview-3d-box { background: #f7f9fc; }
+
     .angle-meter {
       display: flex;
       justify-content: space-around;
@@ -398,15 +509,18 @@
     }
 
     .status-bar {
+      min-height: 64px;
       margin-top: 10px;
       padding: 10px 12px;
       border-radius: 8px;
       background: var(--bg-dark);
-      font-size: 12.5px;
+      font-size: 14px;
       line-height: 1.4;
       color: var(--text-main);
       border-left: 4px solid var(--accent);
     }
+
+    .status-bar.is-error { border-left-color: #ef4444; }
 
     .modal-overlay {
       position: fixed;
@@ -480,68 +594,80 @@
 
   <header>
     <div class="brand">
-      <span class="badge">Simulador 3D</span>
+      <span class="badge">¡Aventura 3D!</span>
       <div>
-        <strong id="headerTitle" style="font-size: 15px;">Ensamblaje de PC de Escritorio</strong>
-        <div style="font-size: 11px; color: var(--text-muted);">Competencias Digitales · Mantenimiento y Hardware</div>
+        <strong id="headerTitle" style="font-size: 16px;">Ensamblamos una computadora</strong>
+        <div style="font-size: 13px; color: var(--text-muted);">¡Descubre para qué sirve cada pieza!</div>
       </div>
     </div>
 
     <div class="device-selector">
-      <button id="devPc" class="device-btn active" onclick="switchDevice('pc')">🖥️ PC Escritorio</button>
-      <button id="devLaptop" class="device-btn" onclick="switchDevice('laptop')">💻 Portátil</button>
-      <button id="devPrinter" class="device-btn" onclick="switchDevice('printer')">🖨️ Impresora</button>
+      <button id="devPc" class="device-btn active" aria-pressed="true" onclick="switchDevice('pc')">🖥️ Computadora</button>
+      <button id="devLaptop" class="device-btn" aria-pressed="false" onclick="switchDevice('laptop')">💻 Portátil</button>
+      <button id="devPrinter" class="device-btn" aria-pressed="false" onclick="switchDevice('printer')">🖨️ Impresora</button>
     </div>
 
     <div class="hud-stats">
-      <div class="hud-item">Puntaje: <span id="hudScore">100</span> pts</div>
-      <div class="hud-item">Tiempo: <span id="hudTimer">00:00</span></div>
-      <div class="hud-item">Avance: <span id="hudProgress">0/13</span></div>
+      <div class="hud-item">⭐ Puntos: <span id="hudScore">100</span></div>
+      <div class="hud-item">⏱️ Tiempo: <span id="hudTimer">00:00</span></div>
+      <div class="hud-item">🧩 Piezas: <span id="hudProgress">0/13</span></div>
     </div>
 
     <div class="controls">
       <a class="home-link" href="index.html">🏠 Página principal</a>
-      <button id="btnLearn" class="active" onclick="setMode('learn')">Aprendizaje</button>
-      <button id="btnTest" onclick="setMode('test')">Examen</button>
-      <button id="btnDiag" onclick="setMode('diag')">🔧 Diagnóstico</button>
-      <button class="btn-report" onclick="openReport()">📊 Reporte</button>
-      <button onclick="resetSim()">↺ Reiniciar</button>
+      <button id="themeToggle" type="button" aria-pressed="false" onclick="toggleTheme()">☀️ Tema claro</button>
+      <button id="btnLearn" class="active" aria-pressed="true" onclick="setMode('learn')">Aprender</button>
+      <button id="btnTest" aria-pressed="false" onclick="setMode('test')">🎯 ¡Reto!</button>
+      <button id="btnDiag" aria-pressed="false" onclick="setMode('diag')">🕵️ Detective</button>
+      <button class="btn-report" onclick="openReport()">🏆 Mis resultados</button>
+      <button onclick="resetSim()">↺ Empezar de nuevo</button>
     </div>
   </header>
 
   <!-- Panel superior exclusivo del Modo Diagnóstico de Fallas -->
   <div class="diag-banner" id="diagBanner">
     <div class="diag-info">
-      <span class="diag-tag">Caso Técnico Activo</span>
+      <span class="diag-tag">¡Misión detective!</span>
       <div>
-        <strong id="diagSymptomTitle" style="color: #fff;">Síntoma reportado por el usuario:</strong>
-        <span id="diagSymptomText" style="color: #fde68a; margin-left: 6px;">-</span>
+        <strong id="diagSymptomTitle" style="color: var(--text-main);">¿Qué le pasa al equipo?</strong>
+        <span id="diagSymptomText" style="color: var(--text-main); margin-left: 6px;">-</span>
       </div>
     </div>
     <div style="display: flex; gap: 8px;">
-      <button onclick="nextDiagCase()">Siguiente Caso ➔</button>
-      <button class="btn-report" onclick="testPowerOn()">⚡ Probar Encendido / Operación</button>
+      <button onclick="nextDiagCase()">Otro misterio ➔</button>
+      <button class="btn-report" onclick="testPowerOn()">⚡ ¡Probar!</button>
     </div>
   </div>
 
-  <div class="tabs" id="phaseTabs"></div>
+  <details class="mission-guide" open>
+    <summary>🎮 ¿Cómo se juega?</summary>
+    <ol class="mission-steps">
+      <li>Elige una computadora, un portátil o una impresora.</li>
+      <li>Escoge una pieza y lee para qué sirve.</li>
+      <li>Gírala si hace falta y colócala en el espacio correcto.</li>
+    </ol>
+    <p class="mission-mode-help">En “Aprender” hay pistas y puedes probar sin perder puntos. En “¡Reto!” las pistas se esconden. En “Detective” busca las piezas que necesitan ayuda.</p>
+    <p class="safety-note">🔒 Este juego es una simulación. Para tocar o abrir un equipo real, pide ayuda a una persona adulta.</p>
+  </details>
+
+  <div class="tabs" id="phaseTabs" role="group" aria-label="Pasos del ensamblaje"></div>
 
   <main class="workspace">
     <!-- Columna izquierda: Buscador + Inventario -->
     <section class="card">
       <h3>
-        <span id="invTitle">1. Inventario de Piezas</span>
-        <span id="phaseCount" style="color: var(--text-muted); font-size: 11px;">0/0</span>
+        <span id="invTitle">1. Piezas para colocar</span>
+        <span id="phaseCount" style="color: var(--text-muted); font-size: 13px;">0/0</span>
       </h3>
 
       <div class="search-box">
-        <input type="text" id="partSearchInput" placeholder="Buscar componente o repuesto..." oninput="handleSearch()" />
+        <input type="text" id="partSearchInput" placeholder="Busca una pieza..." aria-label="Busca una pieza" oninput="handleSearch()" />
         <span class="search-clear" id="searchClearBtn" onclick="clearSearch()">✕</span>
       </div>
 
       <div class="parts-list" id="partsList"></div>
-      <div class="status-bar" id="feedbackBox">
-        Selecciona una pieza del inventario, oriéntala en el panel derecho y haz clic en su ubicación dentro del equipo 3D.
+      <div class="status-bar" id="feedbackBox" role="status" aria-live="polite">
+        Elige una pieza, mira su pista y luego haz clic en el lugar donde va.
       </div>
     </section>
 
@@ -550,7 +676,7 @@
       <div class="camera-bar" id="cameraBar"></div>
       <div id="viewport3d"></div>
       <div class="viewport-hint">
-        <span>🖱️ Clic izq: Instalar/Reemplazar | Arrastrar: Orbitar | Rueda: Zoom</span>
+        <span>🖱️ Haz clic para colocar · Arrastra para girar la vista · Rueda para acercar</span>
         <span id="hoverLabel" style="color: #ff9800; font-weight: 700;"></span>
       </div>
     </section>
@@ -558,25 +684,25 @@
     <!-- Columna derecha: Inspector 3D -->
     <section class="card inspector">
       <div>
-        <h3>2. Alineación y Orientación 3D</h3>
-        <p style="font-size: 11.5px; color: var(--text-muted); margin: 0 0 6px 0;">
-          Alinea la muesca, guías o conectores antes de insertar el componente.
+        <h3>2. Mira y gira la pieza</h3>
+        <p style="font-size: 14px; color: var(--text-muted); margin: 0 0 6px 0;">
+          Elige una pieza para verla grande. Usa los botones para girarla.
         </p>
         <div class="preview-3d-box" id="preview3d"></div>
-        <div id="partDesc" style="font-size: 13px; font-weight: 700; margin-top: 4px;">Ninguna pieza seleccionada</div>
-        <div id="partTip" style="font-size: 11.5px; color: var(--text-muted); margin-top: 4px; min-height: 32px;">
-          Haz clic sobre un componente a la izquierda para inspeccionarlo.
+        <div id="partDesc" style="font-size: 15px; font-weight: 700; margin-top: 4px;">Elige una pieza</div>
+        <div id="partTip" style="font-size: 13px; color: var(--text-muted); margin-top: 4px; min-height: 40px;">
+          Aquí aparecerá una explicación y una pista.
         </div>
       </div>
 
       <div>
         <div style="display: flex; gap: 8px; justify-content: center; margin-top: 10px;">
-          <button onclick="rotatePart(-90)" style="flex:1;">↺ Girar -90°</button>
-          <button onclick="rotatePart(90)" style="flex:1;">↻ Girar +90°</button>
+          <button onclick="rotatePart(-90)" title="Girar la pieza hacia la izquierda" style="flex:1;">↺ Girar</button>
+          <button onclick="rotatePart(90)" title="Girar la pieza hacia la derecha" style="flex:1;">↻ Girar</button>
         </div>
         <div class="angle-meter">
-          <div>Ángulo: <strong id="angleLabel" style="color: var(--accent);">0°</strong></div>
-          <div>Objetivo: <strong id="targetAngleLabel">-</strong></div>
+          <div>Tu giro: <strong id="angleLabel" aria-live="polite" style="color: var(--accent);">0°</strong></div>
+          <div>Meta: <strong id="targetAngleLabel" aria-live="polite">-</strong></div>
         </div>
       </div>
     </section>
@@ -585,17 +711,17 @@
   <!-- Modal de Reporte -->
   <div class="modal-overlay" id="reportModal">
     <div class="modal-card">
-      <h2>Reporte de Evaluación Técnica</h2>
+      <h2>¡Tus resultados!</h2>
       <p id="reportDeviceSubtitle" style="font-size: 13px; color: var(--text-muted); margin-top: -6px;">
         Equipo evaluado: PC de Escritorio
       </p>
 
-      <input type="text" id="studentName" class="student-input" placeholder="Escribe el nombre completo del estudiante o aprendiz..." />
+      <input type="text" id="studentName" class="student-input" placeholder="Nombre (opcional; pide ayuda a una persona adulta)" />
 
       <div class="report-grid">
         <div class="report-stat">
           <div class="val" id="repGrade" style="color: var(--success);">5.0 / 5.0</div>
-          <div class="lbl">Calificación Final</div>
+          <div class="lbl">Puntos logrados</div>
         </div>
         <div class="report-stat">
           <div class="val" id="repTime">00:00</div>
@@ -603,16 +729,16 @@
         </div>
         <div class="report-stat">
           <div class="val" id="repErrors" style="color: var(--accent);">0</div>
-          <div class="lbl">Intentos Fallidos</div>
+          <div class="lbl">Intentos</div>
         </div>
       </div>
 
-      <div style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">Bitácora de Diagnóstico:</div>
-      <div class="error-log" id="repLog">Sin errores registrados. Procedimiento técnico impecable.</div>
+      <div style="font-size: 14px; font-weight: 700; margin-bottom: 6px;">Lo que intentaste:</div>
+      <div class="error-log" id="repLog">¡Muy bien! No hay errores que revisar.</div>
 
       <div style="display: flex; gap: 10px; justify-content: flex-end;">
-        <button onclick="closeReport()">Cerrar</button>
-        <button class="btn-report" onclick="downloadCertificate()">⬇ Descargar Acta (.txt)</button>
+        <button onclick="closeReport()">Seguir jugando</button>
+        <button class="btn-report" onclick="downloadCertificate()">⬇ Guardar resultados</button>
       </div>
     </div>
   </div>
@@ -633,16 +759,22 @@
         diagCases: [
           {
             symptom: "El equipo enciende los ventiladores pero NO da imagen en el monitor y emite 3 pitidos largos (error de memoria).",
+            simpleSymptom: "La computadora enciende, pero la pantalla no muestra nada. ¿Podría ser la memoria?",
+            simpleHint: "Busca la memoria RAM y fíjate si está bien colocada.",
             faultyIds: ["ram1"],
             hint: "Revisa los módulos de memoria DDR4 en la placa base y reemplaza el módulo defectuoso con la orientación correcta."
           },
           {
             symptom: "El PC se apaga repentinamente a los 20 segundos por sobrecalentamiento térmico del procesador.",
+            simpleSymptom: "La computadora se calienta mucho y se apaga. ¿Qué piezas la ayudan a enfriarse?",
+            simpleHint: "Revisa el ventilador y la pasta que ayuda a alejar el calor.",
             faultyIds: ["paste", "cooler"],
             hint: "Verifica el sistema de refrigeración del CPU: debes renovar la pasta térmica y reanclar el disipador."
           },
           {
             symptom: "Al presionar el botón de encendido, el equipo no hace absolutamente nada (sin energía en placa).",
+            simpleSymptom: "La computadora no enciende. ¿Qué pieza le da energía?",
+            simpleHint: "Mira la fuente de energía y el cable que la conecta a la computadora.",
             faultyIds: ["psu", "atx24"],
             hint: "Comprueba la fuente de poder ATX y el cable principal de 24 pines hacia la placa base."
           }
@@ -704,11 +836,15 @@
         diagCases: [
           {
             symptom: "El portátil solo funciona conectado al cargador; al desconectarlo se apaga de inmediato (0% de carga).",
+            simpleSymptom: "El portátil solo funciona conectado al cargador. ¿Qué pieza guarda energía?",
+            simpleHint: "Busca la batería que guarda energía para usar el portátil sin cable.",
             faultyIds: ["lap_bat"],
             hint: "Reemplaza la batería Li-Ion interna respetando la orientación de los conectores."
           },
           {
             symptom: "El sistema muestra pantalla azul 'No Bootable Device Found' (no detecta unidad de arranque).",
+            simpleSymptom: "El portátil no encuentra dónde están guardados sus programas. ¿Qué pieza los guarda?",
+            simpleHint: "Busca la unidad pequeña donde se guardan programas y archivos.",
             faultyIds: ["lap_ssd"],
             hint: "Inspecciona y reemplaza la unidad SSD NVMe M.2 2280."
           }
@@ -752,11 +888,15 @@
         diagCases: [
           {
             symptom: "Las hojas salen completamente en blanco o con manchas verticales oscuras.",
+            simpleSymptom: "La impresora deja las hojas en blanco o con manchas. ¿Qué piezas ayudan a imprimir?",
+            simpleHint: "Revisa el tóner y el tambor, que ayudan a poner la imagen en el papel.",
             faultyIds: ["prt_drum", "prt_toner"],
             hint: "Reemplaza la unidad de tambor fotoconductor y el cartucho de tóner."
           },
           {
             symptom: "Error en pantalla de impresora: 'Sin papel en bandeja o atasco en alimentación'.",
+            simpleSymptom: "La impresora no puede tomar el papel. ¿Revisamos las hojas y la bandeja?",
+            simpleHint: "Comprueba que haya hojas en la bandeja y que esta esté bien colocada.",
             faultyIds: ["prt_paper", "prt_tray"],
             hint: "Revisa la carga de papel A4 y encaja correctamente la bandeja inferior."
           }
@@ -811,6 +951,126 @@
     function getDevice() { return devicesConfig[currentDeviceKey]; }
     function getPhases() { return getDevice().phases; }
     function getTotalParts() { return getPhases().reduce((acc, p) => acc + p.parts.length, 0); }
+    const simplePartNames = {
+      psu: "Fuente de energía",
+      psu_screws: "Tornillos de la fuente",
+      cpu: "Procesador (el cerebro)",
+      paste: "Pasta que ayuda a enfriar",
+      cooler: "Ventilador del procesador",
+      ram1: "Memoria RAM (1)",
+      ram2: "Memoria RAM (2)",
+      gpu: "Tarjeta de imágenes",
+      nic: "Tarjeta para conectarse a Internet",
+      ssd: "Unidad para guardar archivos",
+      atx24: "Cable grande de energía",
+      sata: "Cable para conectar la unidad",
+      panel: "Tapa protectora",
+      lap_bat: "Batería del portátil",
+      lap_ssd: "Unidad para guardar archivos",
+      lap_ram1: "Memoria del portátil (1)",
+      lap_ram2: "Memoria del portátil (2)",
+      lap_fan: "Ventilador del portátil",
+      lap_bottom: "Tapa inferior del portátil",
+      lap_screws: "Tornillos de la tapa",
+      prt_drum: "Rodillo de impresión",
+      prt_toner: "Tóner (tinta en polvo)",
+      prt_paper: "Hojas de papel",
+      prt_tray: "Bandeja de papel",
+      prt_top: "Tapa y escáner",
+      prt_cable: "Cable de la impresora"
+    };
+    const simplePartMeanings = {
+      psu: "Da energía a las piezas.",
+      psu_screws: "Sujetadores para fijar la fuente.",
+      cpu: "El cerebro que hace los cálculos.",
+      paste: "Ayuda a llevar el calor lejos del procesador.",
+      cooler: "Su ventilador ayuda a mantener fresco el procesador.",
+      ram1: "Memoria rápida que ayuda a la computadora a trabajar.",
+      ram2: "Memoria rápida que ayuda a la computadora a trabajar.",
+      gpu: "Ayuda a mostrar imágenes y juegos.",
+      nic: "Ayuda a conectar la computadora a una red.",
+      ssd: "Guarda programas y archivos.",
+      atx24: "Cable que lleva energía a la computadora.",
+      sata: "Cable que conecta la unidad donde se guardan archivos.",
+      panel: "Tapa que protege las piezas.",
+      lap_bat: "Guarda energía para usar el portátil sin cable.",
+      lap_ssd: "Guarda los programas y archivos del portátil.",
+      lap_ram1: "Memoria rápida que ayuda al portátil a trabajar.",
+      lap_ram2: "Memoria rápida que ayuda al portátil a trabajar.",
+      lap_fan: "Ayuda a mantener fresco el portátil.",
+      lap_bottom: "Tapa que protege las piezas del portátil.",
+      lap_screws: "Sujetadores para fijar la tapa.",
+      prt_drum: "Ayuda a formar la imagen que se imprime.",
+      prt_toner: "Tinta en polvo para imprimir letras e imágenes.",
+      prt_paper: "Hojas donde aparecen las palabras e imágenes.",
+      prt_tray: "Sostiene las hojas antes de imprimir.",
+      prt_top: "Tapa que protege la impresora y ayuda a escanear.",
+      prt_cable: "Conecta la impresora a la energía y a la computadora."
+    };
+    const simplePartHints = {
+      psu: "Gira la rejilla hacia el interior.",
+      psu_screws: "Primero coloca la fuente; después fija los tornillos.",
+      cpu: "Alinea la esquina marcada antes de colocarla.",
+      paste: "Pon una gotita sobre el procesador.",
+      cooler: "Colócalo sobre el procesador para ayudar a enfriarlo.",
+      ram1: "Alinea la muesca con la ranura de memoria.",
+      ram2: "Alinea la muesca con la ranura de memoria.",
+      gpu: "Colócala en la ranura larga de la placa.",
+      nic: "Colócala en la ranura pequeña de la placa.",
+      ssd: "Gira los conectores hacia el interior.",
+      atx24: "Conecta el cable grande a la placa.",
+      sata: "Conecta el cable rojo a la unidad.",
+      panel: "Cierra el gabinete cuando termines.",
+      lap_bat: "Alinea los contactos de la batería.",
+      lap_ssd: "Inclina un poco la unidad para colocarla.",
+      lap_ram1: "Alinea la muesca con la ranura.",
+      lap_ram2: "Alinea la muesca con la ranura.",
+      lap_fan: "Colócalo sobre las piezas que necesitan enfriarse.",
+      lap_bottom: "Cierra la parte de abajo del portátil.",
+      lap_screws: "Coloca los tornillos después de cerrar la tapa.",
+      prt_drum: "Coloca el rodillo siguiendo las guías.",
+      prt_toner: "Desliza el tóner por las guías.",
+      prt_paper: "Alinea las hojas sin llenar demasiado la bandeja.",
+      prt_tray: "Desliza la bandeja hasta que quede en su sitio.",
+      prt_top: "Cierra la tapa de la impresora.",
+      prt_cable: "Conecta la impresora para que pueda funcionar."
+    };
+    const simplePhaseNames = {
+      "1. Fuente de Alimentación": "1. Energía",
+      "2. Placa Base (CPU y RAM)": "2. Cerebro y memoria",
+      "3. Tarjetas Adaptadoras": "3. Imagen y conexión",
+      "4. Unidades Internas": "4. Guardar archivos",
+      "5. Cableado y Tapa": "5. Cables y tapa",
+      "1. Batería y Almacenamiento": "1. Batería y archivos",
+      "2. Memoria SO-DIMM y Disipación": "2. Memoria y ventilador",
+      "3. Carcasa Inferior y Bisagras": "3. Tapa y tornillos",
+      "1. Consumibles y Unidad de Imagen": "1. Tinta y rodillo",
+      "2. Bandeja y Alimentación de Papel": "2. Papel y bandeja",
+      "3. Cubierta Superior y Cableado": "3. Tapa y cable"
+    };
+
+    function getSimplePartName(part) {
+      return simplePartNames[part.id] || part.name;
+    }
+
+    function getSimplePartMeaning(part) {
+      return simplePartMeanings[part.id] || part.tip;
+    }
+
+    function getSimplePartHint(part) {
+      return simplePartHints[part.id] || part.tip;
+    }
+
+    function getSimplePhaseName(phase) {
+      return simplePhaseNames[phase.name] || phase.name;
+    }
+
+    function toggleTheme() {
+      const lightTheme = document.body.classList.toggle("light-theme");
+      const toggle = document.getElementById("themeToggle");
+      toggle.setAttribute("aria-pressed", String(lightTheme));
+      toggle.textContent = lightTheme ? "🌙 Tema oscuro" : "☀️ Tema claro";
+    }
 
     // ==========================================
     // 3. ESCENA 3D PRINCIPAL (THREE.JS)
@@ -1262,11 +1522,11 @@
       if (hits.length > 0) {
         const part = hits[0].object.userData.part;
         if (mode === "learn") {
-          label.textContent = "Ranura: " + part.name;
+          label.textContent = "Lugar de: " + getSimplePartName(part);
         } else if (mode === "diag") {
           label.textContent = faultyIds.has(part.id)
-            ? "⚠️ Componente con falla: " + part.name
-            : "Inspeccionar: " + part.name;
+            ? "⚠️ Revisa: " + getSimplePartName(part)
+            : "Mira: " + getSimplePartName(part);
         }
         renderer.domElement.style.cursor = "pointer";
       } else {
@@ -1306,9 +1566,15 @@
     function renderCameraBar() {
       const bar = document.getElementById("cameraBar");
       bar.innerHTML = "";
+      const simpleCameraLabels = {
+        pc: { iso: "🎥 Vista completa", board: "🧠 Cerebro", psu: "⚡ Energía", drives: "💾 Archivos" },
+        laptop: { iso: "🎥 Vista completa", slots: "🔋 Batería y archivos", cooler: "🌬️ Ventilador" },
+        printer: { iso: "🎥 Vista completa", toner: "🖨️ Tinta", tray: "📄 Papel" }
+      };
       getDevice().cameras.forEach(cam => {
         const btn = document.createElement("button");
-        btn.textContent = cam.label;
+        btn.textContent = simpleCameraLabels[currentDeviceKey][cam.key] || cam.label;
+        btn.title = cam.label;
         btn.onclick = () => setCameraView(cam.key);
         bar.appendChild(btn);
       });
@@ -1324,10 +1590,20 @@
     function switchDevice(devKey) {
       currentDeviceKey = devKey;
       currentDiagIndex = 0;
-      document.getElementById("devPc").classList.toggle("active", devKey === "pc");
-      document.getElementById("devLaptop").classList.toggle("active", devKey === "laptop");
-      document.getElementById("devPrinter").classList.toggle("active", devKey === "printer");
-      document.getElementById("headerTitle").textContent = getDevice().title;
+      const selectedDeviceButton = {
+        pc: "devPc",
+        laptop: "devLaptop",
+        printer: "devPrinter"
+      };
+      Object.entries(selectedDeviceButton).forEach(([key, id]) => {
+        const button = document.getElementById(id);
+        const active = key === devKey;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      document.getElementById("headerTitle").textContent = devKey === "pc"
+        ? "Ensamblamos una computadora"
+        : (devKey === "laptop" ? "Exploramos un portátil" : "Preparamos una impresora");
       document.getElementById("reportDeviceSubtitle").textContent = "Equipo evaluado: " + getDevice().title;
       renderCameraBar();
       resetSim();
@@ -1335,11 +1611,14 @@
 
     function setMode(newMode) {
       mode = newMode;
-      document.getElementById("btnLearn").classList.toggle("active", newMode === "learn");
-      document.getElementById("btnTest").classList.toggle("active", newMode === "test");
-      document.getElementById("btnDiag").classList.toggle("diag-active", newMode === "diag");
+      [["btnLearn", "learn"], ["btnTest", "test"], ["btnDiag", "diag"]].forEach(([id, key]) => {
+        const button = document.getElementById(id);
+        const active = newMode === key;
+        button.classList.toggle(key === "diag" ? "diag-active" : "active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
       document.getElementById("diagBanner").classList.toggle("visible", newMode === "diag");
-      document.getElementById("invTitle").textContent = newMode === "diag" ? "1. Repuestos Disponibles" : "1. Inventario de Piezas";
+      document.getElementById("invTitle").textContent = newMode === "diag" ? "1. Piezas para reparar" : "1. Piezas para colocar";
 
       if (newMode === "diag") {
         setupDiagnosticCase();
@@ -1355,6 +1634,7 @@
       installedIds.clear();
       faultyIds = new Set(activeCase.faultyIds);
       selectedPart = null;
+      clearPartInspector();
       score = 100;
       errorCount = 0;
       errorLogs = [];
@@ -1376,11 +1656,11 @@
         }
       });
 
-      document.getElementById("diagSymptomText").textContent = activeCase.symptom;
+      document.getElementById("diagSymptomText").textContent = activeCase.simpleSymptom || activeCase.symptom;
       document.getElementById("hudProgress").textContent = `${installedIds.size}/${getTotalParts()}`;
       setCameraView(getDevice().cameras[0].key);
       startTimer();
-      setFeedback(`Diagnóstico: ${activeCase.hint}`);
+      setFeedback(`Pista: ${activeCase.simpleHint || activeCase.hint}`);
       renderAll();
     }
 
@@ -1392,10 +1672,10 @@
     function testPowerOn() {
       if (faultyIds.size === 0) {
         clearInterval(timerInterval);
-        setFeedback("✅ ¡Prueba exitosa! El equipo encendió y superó el diagnóstico sin errores.");
+        setFeedback("✅ ¡Lo lograste! El equipo ya funciona. ¡Buen trabajo, detective!");
         setTimeout(openReport, 800);
       } else {
-        const msg = `❌ Falla persistente: Aún quedan ${faultyIds.size} componente(s) defectuoso(s) sin reparar.`;
+        const msg = `Casi lo logras. Todavía hay ${faultyIds.size} pieza(s) que necesitan reparación. ¡Sigue buscando!`;
         setFeedback(msg, true);
         registerError("Prueba de encendido fallida antes de corregir todas las averías.");
       }
@@ -1404,12 +1684,12 @@
     function setFeedback(msg, isError = false) {
       const box = document.getElementById("feedbackBox");
       box.textContent = msg;
-      box.style.borderLeftColor = isError ? "#ef4444" : "#2ea043";
+      box.classList.toggle("is-error", isError);
     }
 
     function registerError(reason) {
       errorCount++;
-      score = Math.max(0, score - 5);
+      if (mode !== "learn") score = Math.max(0, score - 5);
       const timeStr = document.getElementById("hudTimer").textContent;
       errorLogs.push(`[${timeStr}] ${reason}`);
       document.getElementById("hudScore").textContent = score;
@@ -1418,15 +1698,27 @@
     function selectPart(part) {
       selectedPart = part;
       currentAngle = 0;
-      document.getElementById("partDesc").textContent = part.name;
+      document.getElementById("partDesc").textContent = getSimplePartName(part);
+      document.getElementById("partDesc").title = part.name;
       document.getElementById("partTip").textContent = mode === "test"
-        ? "Alinea la pieza según el estándar del fabricante."
-        : part.tip;
+        ? "¡Reto! Busca el espacio correcto. Cuando termines, verás para qué sirve."
+        : `${getSimplePartMeaning(part)} Intenta esto: ${getSimplePartHint(part)}`;
       document.getElementById("angleLabel").textContent = "0°";
-      document.getElementById("targetAngleLabel").textContent = mode === "test" ? "Oculto" : `${part.targetAngle}°`;
+      document.getElementById("targetAngleLabel").textContent = mode === "test" ? "?" : `${part.targetAngle}°`;
       updatePreview3D(part);
       renderParts();
       updateSlotHighlights();
+    }
+
+    function clearPartInspector(title = "Elige una pieza", tip = "Aquí aparecerá una explicación y una pista.") {
+      if (previewObject) prevScene.remove(previewObject);
+      previewObject = null;
+      currentAngle = 0;
+      document.getElementById("partDesc").textContent = title;
+      document.getElementById("partDesc").removeAttribute("title");
+      document.getElementById("partTip").textContent = tip;
+      document.getElementById("angleLabel").textContent = "0°";
+      document.getElementById("targetAngleLabel").textContent = "-";
     }
 
     function rotatePart(deg) {
@@ -1438,24 +1730,24 @@
 
     function attemptInstall(targetPart) {
       if (!selectedPart) {
-        setFeedback("Selecciona primero un componente o repuesto en el panel izquierdo.", true);
+        setFeedback("Primero elige una pieza en la lista. ¡Tú puedes!", true);
         return;
       }
       if (selectedPart.id !== targetPart.id) {
-        const msg = `Ubicación incorrecta: "${selectedPart.name}" no corresponde al espacio de "${targetPart.name}".`;
+        const msg = "¡Buen intento! Esa pieza va en otro espacio. Prueba otra vez; equivocarse también ayuda a aprender.";
         setFeedback(msg, true);
         registerError(msg);
         return;
       }
       if (targetPart.requires && !installedIds.has(targetPart.requires)) {
-        const reqName = getPhases().flatMap(p => p.parts).find(p => p.id === targetPart.requires)?.name;
-        const msg = `Secuencia incorrecta: instala o repara primero "${reqName}".`;
+        const reqPart = getPhases().flatMap(p => p.parts).find(p => p.id === targetPart.requires);
+        const msg = `¡Un paso a la vez! Primero coloca «${reqPart ? getSimplePartName(reqPart) : "la pieza anterior"}».`;
         setFeedback(msg, true);
         registerError(msg);
         return;
       }
       if (currentAngle !== targetPart.targetAngle) {
-        const msg = `Orientación incorrecta (${currentAngle}°) para "${targetPart.name}".`;
+        const msg = "¡Casi! Gira la pieza hasta que tu giro y la meta tengan el mismo número.";
         setFeedback(msg, true);
         registerError(msg);
         return;
@@ -1474,20 +1766,18 @@
 
       setFeedback(
         mode === "diag"
-          ? `🔧 Repuesto instalado: ${targetPart.name} reemplazado correctamente.`
-          : `¡Correcto! ${targetPart.name} ensamblado.`
+          ? `🔧 ¡Muy bien! Reemplazaste ${targetPart.name}.`
+          : `🎉 ¡Muy bien! Colocaste ${targetPart.name}.`
       );
 
       selectedPart = null;
-      if (previewObject) prevScene.remove(previewObject);
-      document.getElementById("partDesc").textContent = "Pieza lista";
-      document.getElementById("partTip").textContent = "Selecciona el siguiente componente.";
+      clearPartInspector("¡Pieza colocada!", "Elige la siguiente pieza cuando quieras.");
       document.getElementById("hudProgress").textContent = `${installedIds.size}/${getTotalParts()}`;
 
       renderAll();
 
       if (mode === "diag" && faultyIds.size === 0) {
-        setFeedback("¡Todas las fallas han sido corregidas! Haz clic en '⚡ Probar Encendido' para validar.");
+        setFeedback("¡Encontraste todas las piezas! Pulsa «¡Probar!» para ver si el equipo funciona.");
         return;
       }
 
@@ -1498,11 +1788,11 @@
             currentPhase++;
             setCameraView(getPhases()[currentPhase].camera);
             renderAll();
-            setFeedback(`Fase completada. Avanzando a: ${getPhases()[currentPhase].name}`);
+            setFeedback(`🎉 ¡Paso terminado! Ahora seguimos con: ${getSimplePhaseName(getPhases()[currentPhase])}.`);
           }, 700);
         } else if (installedIds.size === getTotalParts()) {
           clearInterval(timerInterval);
-          setFeedback(`¡Completado! Has ensamblado todo el equipo (${getDevice().title}).`);
+          setFeedback(`🏆 ¡Lo lograste! Terminaste de armar ${getDevice().title}.`);
           setTimeout(openReport, 900);
         }
       }
@@ -1518,9 +1808,12 @@
       container.style.display = "flex";
       getPhases().forEach((p, idx) => {
         const done = p.parts.every(pt => installedIds.has(pt.id));
-        const tab = document.createElement("div");
+        const tab = document.createElement("button");
+        tab.type = "button";
         tab.className = `tab ${idx === currentPhase ? "active" : ""} ${done ? "completed" : ""}`;
-        tab.textContent = p.name;
+        tab.textContent = getSimplePhaseName(p);
+        tab.title = p.name;
+        tab.setAttribute("aria-pressed", String(idx === currentPhase));
         tab.onclick = () => {
           currentPhase = idx;
           selectedPart = null;
@@ -1549,8 +1842,8 @@
 
       if (filteredParts.length === 0) {
         const emptyState = document.createElement("div");
-        emptyState.style.cssText = "font-size:12px; color:var(--text-muted); text-align:center; padding:16px;";
-        emptyState.textContent = `No se encontraron piezas con "${searchQuery}".`;
+        emptyState.style.cssText = "font-size:14px; color:var(--text-muted); text-align:center; padding:16px;";
+        emptyState.textContent = `No encontramos "${searchQuery}". Prueba otra palabra.`;
         list.appendChild(emptyState);
         return;
       }
@@ -1561,17 +1854,32 @@
         const icon = document.createElement("div");
         const details = document.createElement("div");
         const name = document.createElement("div");
+        const meaning = document.createElement("div");
         const state = document.createElement("div");
         item.className = `part-item ${selectedPart?.id === part.id ? "selected" : ""} ${isInstalled ? "installed" : ""}`;
+        item.setAttribute("role", "button");
+        item.setAttribute("aria-pressed", String(selectedPart?.id === part.id));
+        item.setAttribute("aria-disabled", String(isInstalled));
+        item.tabIndex = isInstalled ? -1 : 0;
         icon.className = "part-icon";
         icon.textContent = part.icon;
-        name.style.cssText = "font-size:12.5px;font-weight:700;";
-        name.textContent = part.name;
-        state.style.cssText = "font-size:11px;color:var(--text-muted);";
-        state.textContent = isInstalled ? "Operativo / Instalado" : (mode === "diag" ? "Repuesto nuevo" : "Clic para seleccionar");
-        details.append(name, state);
+        name.className = "part-name";
+        name.textContent = getSimplePartName(part);
+        meaning.className = "part-meaning";
+        meaning.textContent = getSimplePartMeaning(part);
+        item.title = part.name;
+        item.setAttribute("aria-label", `${getSimplePartName(part)}. ${part.name}. ${getSimplePartMeaning(part)}`);
+        state.style.cssText = "font-size:12px;color:var(--text-muted);margin-top:4px;";
+        state.textContent = isInstalled ? "✅ ¡Colocada!" : (mode === "diag" ? "Pieza para reparar" : "Elige esta pieza");
+        details.append(name, meaning, state);
         item.append(icon, details);
         item.onclick = () => selectPart(part);
+        item.onkeydown = event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            selectPart(part);
+          }
+        };
         list.appendChild(item);
       });
     }
@@ -1602,17 +1910,17 @@
       installedIds.clear();
       faultyIds.clear();
       selectedPart = null;
+      clearPartInspector();
       currentPhase = 0;
       score = 100;
       errorCount = 0;
       errorLogs = [];
       document.getElementById("hudScore").textContent = "100";
       document.getElementById("hudProgress").textContent = `0/${getTotalParts()}`;
-      if (previewObject) prevScene.remove(previewObject);
       buildBaseChassis3D();
       setCameraView(getDevice().cameras[0].key);
       startTimer();
-      setFeedback(`Simulador listo para: ${getDevice().title}.`);
+      setFeedback(`¡Listo! Empecemos con ${getSimplePhaseName(getPhases()[0]).replace(/^\d+\.\s*/, "").toLowerCase()}.`);
       renderAll();
     }
 
@@ -1630,7 +1938,7 @@
           reportLog.appendChild(entry);
         });
       } else {
-        reportLog.textContent = "Sin errores registrados. Procedimiento técnico impecable.";
+        reportLog.textContent = "¡Muy bien! No hay intentos para revisar.";
       }
       document.getElementById("reportModal").classList.add("open");
     }
