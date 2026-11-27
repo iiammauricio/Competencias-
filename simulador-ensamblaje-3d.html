@@ -117,6 +117,27 @@
       transition: all 0.2s;
     }
 
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel-soft);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .home-link:hover,
+    .home-link:focus-visible {
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
     button:hover { border-color: var(--accent); transform: translateY(-1px); }
     button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
     button.diag-active { background: var(--warning); border-color: var(--warning); color: #140f11; }
@@ -479,6 +500,7 @@
     </div>
 
     <div class="controls">
+      <a class="home-link" href="index.html">🏠 Página principal</a>
       <button id="btnLearn" class="active" onclick="setMode('learn')">Aprendizaje</button>
       <button id="btnTest" onclick="setMode('test')">Examen</button>
       <button id="btnDiag" onclick="setMode('diag')">🔧 Diagnóstico</button>
