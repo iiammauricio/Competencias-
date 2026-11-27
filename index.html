@@ -3677,4 +3677,42 @@
         }
     </script>
 </body>
+</html>                           mostrarErrorContador("No se pudo registrar la conexión; revisa las reglas de presencia.", error);
+                        }
+                    },
+                    function (error) {
+                        mostrarErrorContador("No se pudo comprobar la conexión con Firebase.", error);
+                    }
+                );
+
+                const referenciaVisitas = databaseSdk.ref(database, "stats/visits");
+                databaseSdk.onValue(
+                    referenciaVisitas,
+                    function (snapshot) {
+                        const total = snapshot.val();
+                        visitasAcumuladas.textContent = new Intl.NumberFormat("es-CO").format(
+                            typeof total === "number" ? total : 0
+                        );
+                    },
+                    function (error) {
+                        mostrarErrorContador("No se pudo leer el total; revisa las reglas de Firebase.", error);
+                    }
+                );
+
+                const resultadoVisita = await databaseSdk.runTransaction(referenciaVisitas, function (total) {
+                    return (typeof total === "number" ? total : 0) + 1;
+                });
+
+                if (!resultadoVisita.committed) {
+                    throw new Error("Firebase no confirmó el registro de esta visita.");
+                }
+            } catch (error) {
+                mostrarErrorContador(
+                    "No se pudo conectar. Verifica la configuración, la autenticación y las reglas de Firebase.",
+                    error
+                );
+            }
+        }
+    </script>
+</body>
 </html>
