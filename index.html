@@ -1435,22 +1435,6 @@
             resize: vertical;
         }
 
-        .lista-opiniones {
-            display: grid;
-            gap: 10px;
-            margin: 14px 0 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        .lista-opiniones li {
-            padding: 12px;
-            border: 1px solid var(--borde);
-            border-radius: 8px;
-            background: var(--superficie);
-            overflow-wrap: anywhere;
-        }
-
         .selector-equipos {
             display: flex;
             flex-wrap: wrap;
@@ -3141,14 +3125,14 @@
 
     <section class="casilla-opiniones" aria-labelledby="titulo-opiniones">
         <h2 id="titulo-opiniones">Opiniones y sugerencias</h2>
-        <p>Cuéntanos qué te pareció el material o qué tema te gustaría ver mejorado. Las opiniones solo aparecen en esta página mientras permanezca abierta; no se envían ni se guardan.</p>
+        <p>Al enviar, se abrirá tu aplicación de correo con el mensaje preparado. Revísalo y pulsa “Enviar” para que llegue. Si eres menor, pide ayuda a una persona adulta y no incluyas contraseñas ni datos personales.</p>
+        <p>Si no se abre tu correo, copia esta dirección y escríbenos: <a href="mailto:mipaginacompetencias@gmail.com">mipaginacompetencias@gmail.com</a>.</p>
         <form id="formulario-opiniones" class="formulario-opiniones">
             <label for="texto-opinion">Tu opinión</label>
             <textarea id="texto-opinion" name="opinion" minlength="3" maxlength="500" required placeholder="Escribe aquí tu comentario (máximo 500 caracteres)"></textarea>
-            <button type="submit">Agregar opinión</button>
+            <button type="submit">Preparar correo para enviar</button>
             <p id="estado-opiniones" class="estado-opiniones" role="status" aria-live="polite"></p>
         </form>
-        <ul id="lista-opiniones" class="lista-opiniones" aria-label="Opiniones agregadas en esta página"></ul>
     </section>
 
     <footer>
@@ -3387,7 +3371,6 @@
         formularioOpiniones.addEventListener("submit", function (evento) {
             evento.preventDefault();
             const campoOpinion = document.getElementById("texto-opinion");
-            const listaOpiniones = document.getElementById("lista-opiniones");
             const estadoOpiniones = document.getElementById("estado-opiniones");
             const opinion = campoOpinion.value.trim();
 
@@ -3397,11 +3380,11 @@
                 return;
             }
 
-            const elementoOpinion = document.createElement("li");
-            elementoOpinion.textContent = opinion;
-            listaOpiniones.appendChild(elementoOpinion);
-            campoOpinion.value = "";
-            estadoOpiniones.textContent = "Opinión agregada en esta página. No se envió ni se guardó.";
+            const destinatario = "mipaginacompetencias@gmail.com";
+            const asunto = encodeURIComponent("Opinión o sugerencia sobre Competencias digitales");
+            const cuerpo = encodeURIComponent(opinion);
+            estadoOpiniones.textContent = "Abriendo tu aplicación de correo. Revisa el mensaje y pulsa Enviar; esta página no puede enviarlo por sí sola.";
+            window.location.href = "mailto:" + destinatario + "?subject=" + asunto + "&body=" + cuerpo;
         });
 
         const rompecabezasRed = document.querySelector(".rompecabezas-red");
