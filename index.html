@@ -29,7 +29,8 @@
             background: var(--fondo);
             color: var(--texto);
             font-family: Arial, Helvetica, sans-serif;
-            line-height: 1.65;
+            font-size: 17px;
+            line-height: 1.7;
             -webkit-user-select: none;
             user-select: none;
         }
@@ -370,6 +371,70 @@
             text-align: center;
         }
 
+        .explicacion-facil {
+            margin: 18px 0 24px;
+            padding: 20px;
+            border: 2px solid var(--borde);
+            border-left: 8px solid var(--acento);
+            border-radius: 16px;
+            background: var(--suave);
+            box-shadow: 0 6px 16px rgba(41, 38, 42, 0.06);
+        }
+
+        .explicacion-facil .etiqueta-facil {
+            margin: 0 0 6px;
+            color: var(--acento-oscuro);
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+
+        .explicacion-facil p {
+            margin: 0 0 12px;
+            font-size: 1.08rem;
+        }
+
+        .explicacion-facil .boton-escuchar {
+            min-height: 48px;
+            padding: 10px 16px;
+            border: 2px solid var(--acento-oscuro);
+            border-radius: 999px;
+            background: var(--superficie);
+            color: var(--acento-oscuro);
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .explicacion-facil .boton-escuchar:hover,
+        .explicacion-facil .boton-escuchar:focus-visible {
+            outline: 3px solid var(--acento);
+            outline-offset: 2px;
+            background: var(--acento-oscuro);
+            color: #ffffff;
+        }
+
+        .estado-lectura {
+            display: inline-block;
+            margin: 0 0 0 10px !important;
+            font-size: 0.9rem !important;
+        }
+
+        .aviso-seguridad {
+            margin: 14px 0 22px;
+            padding: 14px 16px;
+            border: 2px solid #d59b16;
+            border-radius: 14px;
+            background: #fff6d8;
+            color: #43330a;
+            font-weight: 700;
+        }
+
+        body.tema-oscuro .aviso-seguridad {
+            background: #3a3019;
+            color: #fff0bc;
+        }
+
         .tarjetas-inicio {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -382,20 +447,24 @@
             display: flex;
             align-items: flex-start;
             gap: 14px;
-            padding: 18px;
-            border: 1px solid var(--borde);
-            border-radius: 14px;
+            min-height: 128px;
+            padding: 20px;
+            border: 2px solid var(--borde);
+            border-radius: 18px;
             background: var(--superficie);
             box-shadow: 0 5px 18px rgba(24, 49, 45, 0.05);
             color: var(--texto);
             text-decoration: none;
+            transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
         }
 
         .tarjeta-tema:hover,
         .tarjeta-tema:focus-visible {
             border-color: var(--acento);
-            outline: 2px solid var(--acento);
-            outline-offset: 2px;
+            outline: 3px solid var(--acento);
+            outline-offset: 3px;
+            box-shadow: 0 9px 22px rgba(24, 49, 45, 0.12);
+            transform: translateY(-3px);
         }
 
         .tarjeta-icono {
@@ -411,12 +480,12 @@
         .tarjeta-tema h3 {
             margin: 0 0 4px;
             color: var(--acento-oscuro);
-            font-size: 1rem;
+            font-size: 1.12rem;
         }
 
         .tarjeta-tema p {
             margin: 0;
-            font-size: 0.92rem;
+            font-size: 1rem;
         }
 
         .temas {
@@ -2125,7 +2194,8 @@
 
             .ilustracion-simulador,
             .pieza-simulador,
-            .pieza-vista-3d {
+            .pieza-vista-3d,
+            .tarjeta-tema {
                 transition: none;
             }
         }
@@ -2152,9 +2222,9 @@
         </nav>
         <div class="hero-contenido">
             <div class="hero-texto">
-                <p class="etiqueta">Tecnología / Aprendizaje</p>
-                <h1>Competencias<br>digitales</h1>
-                <p>Ofimática, mantenimiento, infraestructura, configuración y ensamble interactivo de equipos.</p>
+                <p class="etiqueta">¡Una aventura para explorar!</p>
+                <h1>Aprende<br>tecnología</h1>
+                <p>Descubre cómo funcionan las computadoras con ejemplos, juegos y retos. ¡Puedes ir a tu ritmo!</p>
             </div>
             <svg class="hero-ilustracion" viewBox="0 0 460 340" role="img" aria-label="Ilustración original de un computador y circuitos tecnológicos">
                 <circle cx="244" cy="164" r="137" fill="#c62e3b" opacity=".86"/>
@@ -2188,10 +2258,11 @@
 
     <main>
         <section class="pagina activa" id="inicio" aria-labelledby="titulo-inicio">
-            <h2 id="titulo-inicio">Bienvenido a la página de competencias tecnológicas</h2>
+            <h2 id="titulo-inicio">¡Hola, explorador o exploradora!</h2>
             <p class="introduccion">
-                Explora los temas y el laboratorio seleccionando una tarjeta o usando el menú. Cada opción abre una sección independiente para que puedas concentrarte en el contenido que necesitas.
+                Elige una aventura. Encontrarás explicaciones sencillas y actividades para descubrir la tecnología.
             </p>
+            <p class="aviso-seguridad">🔒 Regla de explorador: para tocar cables, enchufes o abrir un equipo, pide siempre ayuda a una persona adulta.</p>
 
             <div class="tarjetas-inicio" aria-label="Resumen de los temas">
                 <a class="tarjeta-tema" href="#ofimatica">
@@ -2199,13 +2270,13 @@
                         <path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
                         <path d="M14 3v5h5M9 12h7M9 16h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
                     </svg>
-                    <div><h3>Ofimática</h3><p>Documentos, hojas de cálculo, presentaciones y colaboración.</p></div>
+                    <div><h3>📝 Crear cosas</h3><p>Escribe cuentos, cuenta ideas y prepara presentaciones en la computadora.</p></div>
                 </a>
                 <a class="tarjeta-tema" href="#mantenimiento">
                     <svg class="tarjeta-icono" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M14 6a5 5 0 0 0-6.7 6.7L3 17v4h4l4.3-4.3A5 5 0 0 0 18 10l-3 3-4-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
                     </svg>
-                    <div><h3>Mantenimiento</h3><p>Prevención de fallas, cuidado físico y protección de datos.</p></div>
+                    <div><h3>🧰 Cuidar los equipos</h3><p>Aprende a cuidar una computadora, una tableta y otros aparatos.</p></div>
                 </a>
                 <a class="tarjeta-tema" href="#infraestructura">
                     <svg class="tarjeta-icono" viewBox="0 0 24 24" aria-hidden="true">
@@ -2213,27 +2284,27 @@
                         <rect x="3" y="14" width="18" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
                         <path d="M7 7h.01M7 17h.01M11 7h7M11 17h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
                     </svg>
-                    <div><h3>Infraestructura</h3><p>Recursos, conectividad, seguridad y espacio de trabajo.</p></div>
+                    <div><h3>🌐 Conectar todo</h3><p>Descubre cómo se conectan las computadoras, Internet y la impresora.</p></div>
                 </a>
                 <a class="tarjeta-tema" href="#configuracion">
                     <svg class="tarjeta-icono" viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
                         <path d="M8 21h8M12 17v4M7 8h10M7 11h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
                     </svg>
-                    <div><h3>Configuración</h3><p>Preparación del sistema, aplicaciones, cuentas y periféricos.</p></div>
+                    <div><h3>⚙️ Dejar todo listo</h3><p>Prepara una computadora para que una persona pueda usarla.</p></div>
                 </a>
                 <a class="tarjeta-tema" href="simulador-ensamblaje-3d.html">
                     <svg class="tarjeta-icono" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="m12 3 9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
                     </svg>
-                    <div><h3>Simulador de ensamble</h3><p>Abre el simulador 3D completo para ensamblar computadores, portátiles e impresoras.</p></div>
+                    <div><h3>🧩 Armar en 3D</h3><p>Explora las piezas de una computadora, un portátil y una impresora en un simulador.</p></div>
                 </a>
             </div>
-            <p class="introduccion">Para abrir un tema, selecciona su tarjeta o búscalo en el menú superior.</p>
+            <p class="introduccion">Toca una tarjeta para empezar. Si algo parece difícil, escucha la explicación o pide ayuda.</p>
 
             <section class="conclusion" aria-labelledby="titulo-conclusion">
                 <h2 id="titulo-conclusion">¿Qué encontrarás?</h2>
-                <p>Información sobre herramientas de ofimática, el cuidado de los computadores, la planificación de infraestructura y los pasos para configurar equipos de manera segura.</p>
+                <p>Aprenderás a crear con la computadora, cuidarla, conectarla y prepararla para usarla.</p>
             </section>
         </section>
 
@@ -2242,6 +2313,12 @@
                 <article>
                     <span class="numero" aria-hidden="true">01</span>
                     <h2 id="titulo-ofimatica">Ofimática</h2>
+                    <div class="explicacion-facil">
+                        <p class="etiqueta-facil">🌟 En pocas palabras</p>
+                        <p class="resumen-facil">La computadora puede ser como una caja de herramientas: con ella escribes cuentos, cuentas cosas y muestras tus ideas. Word es como un cuaderno; Excel, una tabla para ordenar y contar; PowerPoint, una cartelera para compartir.</p>
+                        <button class="boton-escuchar" type="button">🔊 Escuchar explicación</button>
+                        <p class="estado-lectura" role="status" aria-live="polite"></p>
+                    </div>
                     <div class="busqueda">
                         <label for="buscador-ofimatica">Buscar en Ofimática</label>
                         <input class="buscador-seccion" type="search" id="buscador-ofimatica" placeholder="Escribe una palabra clave...">
@@ -2439,6 +2516,13 @@
                 <article>
                     <span class="numero" aria-hidden="true">02</span>
                     <h2 id="titulo-mantenimiento">Mantenimiento de equipos de cómputo</h2>
+                    <div class="explicacion-facil">
+                        <p class="etiqueta-facil">🌟 En pocas palabras</p>
+                        <p class="resumen-facil">Mantener es cuidar la computadora para que siga funcionando, igual que cuidas tus juguetes. La limpiamos por fuera con cuidado y la protegemos de golpes, polvo y líquidos.</p>
+                        <button class="boton-escuchar" type="button">🔊 Escuchar explicación</button>
+                        <p class="estado-lectura" role="status" aria-live="polite"></p>
+                    </div>
+                    <p class="aviso-seguridad">🛑 No abras la computadora ni limpies enchufes. Apaga el equipo y pide ayuda a una persona adulta.</p>
                     <div class="busqueda">
                         <label for="buscador-mantenimiento">Buscar en Mantenimiento de equipos</label>
                         <input class="buscador-seccion" type="search" id="buscador-mantenimiento" placeholder="Escribe una palabra clave...">
@@ -2682,6 +2766,12 @@
                 <article>
                     <span class="numero" aria-hidden="true">03</span>
                     <h2 id="titulo-infraestructura">Establecer requisitos de infraestructura</h2>
+                    <div class="explicacion-facil">
+                        <p class="etiqueta-facil">🌟 En pocas palabras</p>
+                        <p class="resumen-facil">Es preparar un lugar para que las computadoras trabajen bien. Como en una sala de clases, hacen falta espacio, mesas, conexión a Internet y lugares seguros para los equipos.</p>
+                        <button class="boton-escuchar" type="button">🔊 Escuchar explicación</button>
+                        <p class="estado-lectura" role="status" aria-live="polite"></p>
+                    </div>
                     <div class="busqueda">
                         <label for="buscador-infraestructura">Buscar en Infraestructura</label>
                         <input class="buscador-seccion" type="search" id="buscador-infraestructura" placeholder="Escribe una palabra clave...">
@@ -2904,6 +2994,13 @@
                 <article>
                     <span class="numero" aria-hidden="true">04</span>
                     <h2 id="titulo-configuracion">Configuración de equipos</h2>
+                    <div class="explicacion-facil">
+                        <p class="etiqueta-facil">🌟 En pocas palabras</p>
+                        <p class="resumen-facil">Configurar es dejar la computadora lista para quien la va a usar: elegir el idioma y preparar los programas, como alistar una mochila para ir a clases. Las contraseñas son privadas: no las compartas.</p>
+                        <button class="boton-escuchar" type="button">🔊 Escuchar explicación</button>
+                        <p class="estado-lectura" role="status" aria-live="polite"></p>
+                    </div>
+                    <p class="aviso-seguridad">🔐 Si te piden una contraseña o datos personales, consulta primero con una persona adulta de confianza.</p>
                     <div class="busqueda">
                         <label for="buscador-configuracion">Buscar en Configuración de equipos</label>
                         <input class="buscador-seccion" type="search" id="buscador-configuracion" placeholder="Escribe una palabra clave...">
@@ -3021,7 +3118,14 @@
                 <article>
                     <span class="numero" aria-hidden="true">3D</span>
                     <h2 id="titulo-simuladores">Simulador de ensamble</h2>
-                    <p>Practica el ensamblaje, la orientación de componentes y el diagnóstico de fallas en modelos 3D de computador, portátil e impresora.</p>
+                    <div class="explicacion-facil">
+                        <p class="etiqueta-facil">🌟 Tu misión</p>
+                        <p class="resumen-facil">Explora las piezas de una computadora, un portátil y una impresora. ¡Puedes moverlas y aprender en 3D sin tocar equipos de verdad!</p>
+                        <button class="boton-escuchar" type="button">🔊 Escuchar explicación</button>
+                        <p class="estado-lectura" role="status" aria-live="polite"></p>
+                    </div>
+                    <p class="aviso-seguridad">🧑‍🔧 Este simulador es una actividad en pantalla. Para armar un equipo real, siempre trabaja con una persona adulta capacitada.</p>
+                    <p>Cuando quieras aprender más, puedes explorar las explicaciones detalladas y los retos de cada tema.</p>
 
                     <div class="simulador-integrado">
                         <iframe src="simulador-ensamblaje-3d.html" title="Simulador 3D de ensamblaje de computador, portátil e impresora" loading="lazy" sandbox="allow-scripts allow-downloads"></iframe>
@@ -3073,6 +3177,7 @@
         const menu = document.querySelector(".menu");
         const controlTema = document.getElementById("control-tema");
         const fechaHora = document.getElementById("fecha-hora");
+        let botonLecturaActivo = null;
         const formatoFecha = new Intl.DateTimeFormat("es-CO", {
             weekday: "short",
             day: "2-digit",
@@ -3102,6 +3207,7 @@
 
         function mostrarPagina(id) {
             const paginaActiva = document.getElementById(id) ? id : "inicio";
+            detenerLectura("Lectura detenida al cambiar de tema.");
 
             paginas.forEach(function (pagina) {
                 const activa = pagina.id === paginaActiva;
@@ -3120,6 +3226,63 @@
             menu.open = false;
             window.scrollTo(0, 0);
         }
+
+        function detenerLectura(mensaje) {
+            if (botonLecturaActivo) {
+                botonLecturaActivo.textContent = "🔊 Escuchar explicación";
+                const estado = botonLecturaActivo.closest(".explicacion-facil").querySelector(".estado-lectura");
+                estado.textContent = mensaje || "";
+                botonLecturaActivo = null;
+            }
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        document.querySelectorAll(".boton-escuchar").forEach(function (boton) {
+            boton.addEventListener("click", function () {
+                const tarjeta = boton.closest(".explicacion-facil");
+                const estado = tarjeta.querySelector(".estado-lectura");
+
+                if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+                    estado.textContent = "Tu navegador no tiene lectura en voz alta. Puedes leer el resumen o pedir ayuda.";
+                    return;
+                }
+
+                if (botonLecturaActivo === boton) {
+                    detenerLectura("Lectura detenida.");
+                    return;
+                }
+
+                detenerLectura("");
+                const resumen = tarjeta.querySelector(".resumen-facil").textContent.trim();
+                const mensaje = new SpeechSynthesisUtterance(resumen);
+                mensaje.lang = "es-ES";
+                mensaje.rate = 0.9;
+                mensaje.pitch = 1.05;
+                botonLecturaActivo = boton;
+                boton.textContent = "⏹ Detener lectura";
+                estado.textContent = "Escuchando explicación…";
+
+                mensaje.onend = function () {
+                    if (botonLecturaActivo === boton) {
+                        botonLecturaActivo = null;
+                        boton.textContent = "🔊 Escuchar explicación";
+                        estado.textContent = "¡Listo! Puedes escucharla otra vez.";
+                    }
+                };
+                mensaje.onerror = function (evento) {
+                    if (botonLecturaActivo === boton) {
+                        botonLecturaActivo = null;
+                        boton.textContent = "🔊 Escuchar explicación";
+                        estado.textContent = "No se pudo iniciar la lectura. Puedes leer el resumen.";
+                        console.error("No se pudo reproducir la explicación:", evento.error);
+                    }
+                };
+
+                window.speechSynthesis.speak(mensaje);
+            });
+        });
 
         function actualizarPaginaDesdeHash() {
             mostrarPagina(window.location.hash.slice(1) || "inicio");
@@ -3640,44 +3803,6 @@
                             estadoContador.textContent = "Contador conectado en tiempo real.";
                         } catch (error) {
                             mostrarErrorContador("No se pudo registrar la conexión; revisa las reglas de presencia.", error);
-                        }
-                    },
-                    function (error) {
-                        mostrarErrorContador("No se pudo comprobar la conexión con Firebase.", error);
-                    }
-                );
-
-                const referenciaVisitas = databaseSdk.ref(database, "stats/visits");
-                databaseSdk.onValue(
-                    referenciaVisitas,
-                    function (snapshot) {
-                        const total = snapshot.val();
-                        visitasAcumuladas.textContent = new Intl.NumberFormat("es-CO").format(
-                            typeof total === "number" ? total : 0
-                        );
-                    },
-                    function (error) {
-                        mostrarErrorContador("No se pudo leer el total; revisa las reglas de Firebase.", error);
-                    }
-                );
-
-                const resultadoVisita = await databaseSdk.runTransaction(referenciaVisitas, function (total) {
-                    return (typeof total === "number" ? total : 0) + 1;
-                });
-
-                if (!resultadoVisita.committed) {
-                    throw new Error("Firebase no confirmó el registro de esta visita.");
-                }
-            } catch (error) {
-                mostrarErrorContador(
-                    "No se pudo conectar. Verifica la configuración, la autenticación y las reglas de Firebase.",
-                    error
-                );
-            }
-        }
-    </script>
-</body>
-</html>                           mostrarErrorContador("No se pudo registrar la conexión; revisa las reglas de presencia.", error);
                         }
                     },
                     function (error) {
