@@ -109,6 +109,23 @@
             text-transform: uppercase;
         }
 
+        .enlace-inicio-titulo {
+            border-radius: 4px;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .enlace-inicio-titulo:hover {
+            text-decoration: underline;
+            text-decoration-thickness: 0.08em;
+            text-underline-offset: 0.12em;
+        }
+
+        .enlace-inicio-titulo:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 5px;
+        }
+
         .hero-texto h1 {
             margin-left: 0;
             margin-right: 0;
@@ -372,6 +389,10 @@
         }
 
         .explicacion-facil {
+            display: grid;
+            grid-template-columns: minmax(110px, 150px) minmax(0, 1fr);
+            align-items: center;
+            gap: 8px 20px;
             margin: 18px 0 24px;
             padding: 20px;
             border: 2px solid var(--borde);
@@ -381,7 +402,26 @@
             box-shadow: 0 6px 16px rgba(41, 38, 42, 0.06);
         }
 
+        .ilustracion-facil {
+            grid-column: 1;
+            grid-row: 1 / span 5;
+            width: min(100%, 150px);
+            margin: 0 auto;
+            padding: 10px;
+            border: 2px solid var(--borde);
+            border-radius: 50%;
+            background: var(--superficie);
+        }
+
+        .ilustracion-facil svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
         .explicacion-facil .etiqueta-facil {
+            grid-column: 2;
+            grid-row: 1;
             margin: 0 0 6px;
             color: var(--acento-oscuro);
             font-size: 0.9rem;
@@ -390,11 +430,27 @@
         }
 
         .explicacion-facil p {
+            grid-column: 2;
             margin: 0 0 12px;
             font-size: 1.08rem;
         }
 
+        .explicacion-facil .resumen-facil {
+            grid-row: 2;
+        }
+
+        .explicacion-facil .reto-facil {
+            grid-row: 3;
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: var(--superficie);
+            font-size: 0.98rem;
+        }
+
         .explicacion-facil .boton-escuchar {
+            grid-column: 2;
+            grid-row: 4;
+            justify-self: start;
             min-height: 48px;
             padding: 10px 16px;
             border: 2px solid var(--acento-oscuro);
@@ -415,6 +471,8 @@
         }
 
         .estado-lectura {
+            grid-column: 2;
+            grid-row: 5;
             display: inline-block;
             margin: 0 0 0 10px !important;
             font-size: 0.9rem !important;
@@ -2056,6 +2114,34 @@
                 grid-template-columns: 1fr;
             }
 
+            .explicacion-facil {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 10px;
+                text-align: center;
+            }
+
+            .ilustracion-facil,
+            .explicacion-facil .etiqueta-facil,
+            .explicacion-facil .resumen-facil,
+            .explicacion-facil .reto-facil,
+            .explicacion-facil .boton-escuchar,
+            .explicacion-facil .estado-lectura {
+                grid-column: 1;
+                grid-row: auto;
+            }
+
+            .ilustracion-facil {
+                width: min(38vw, 138px);
+            }
+
+            .explicacion-facil .boton-escuchar {
+                justify-self: center;
+            }
+
+            .explicacion-facil .estado-lectura {
+                margin-left: 0 !important;
+            }
+
             .estacion-ensamble {
                 grid-template-columns: minmax(0, 1fr);
             }
@@ -2207,7 +2293,7 @@
         <div class="hero-contenido">
             <div class="hero-texto">
                 <p class="etiqueta">¡Una aventura para explorar!</p>
-                <h1>Aprende<br>tecnología</h1>
+                <h1><a class="enlace-inicio-titulo" href="#inicio" aria-label="Aprende tecnología, volver al menú inicial" title="Volver al menú inicial">Aprende<br>tecnología</a></h1>
                 <p>Descubre cómo funcionan las computadoras con ejemplos, juegos y retos. ¡Puedes ir a tu ritmo!</p>
             </div>
             <svg class="hero-ilustracion" viewBox="0 0 460 340" role="img" aria-label="Ilustración original de un computador y circuitos tecnológicos">
@@ -2299,7 +2385,20 @@
                     <h2 id="titulo-ofimatica">Ofimática</h2>
                     <div class="explicacion-facil">
                         <p class="etiqueta-facil">🌟 En pocas palabras</p>
+                        <figure class="ilustracion-facil">
+                            <svg viewBox="0 0 160 160" role="img" aria-label="Computadora con una hoja y un gráfico para crear trabajos">
+                                <circle cx="80" cy="80" r="72" fill="#fff2c7"/>
+                                <rect x="22" y="40" width="82" height="62" rx="8" fill="#354a75"/>
+                                <rect x="29" y="47" width="68" height="47" rx="4" fill="#d9f4ff"/>
+                                <path d="M56 103h16v13H56zM46 118h36" fill="none" stroke="#354a75" stroke-width="6" stroke-linecap="round"/>
+                                <rect x="93" y="61" width="43" height="61" rx="5" fill="#fff" stroke="#e56a78" stroke-width="4"/>
+                                <path d="M101 74h24M101 83h18M101 92h21" stroke="#8998b4" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M103 110v-8m9 8V96m9 14V88" stroke="#38a889" stroke-width="6" stroke-linecap="round"/>
+                                <circle cx="42" cy="60" r="5" fill="#f3bd4d"/>
+                            </svg>
+                        </figure>
                         <p class="resumen-facil">La computadora puede ser como una caja de herramientas: con ella escribes cuentos, cuentas cosas y muestras tus ideas. Word es como un cuaderno; Excel, una tabla para ordenar y contar; PowerPoint, una cartelera para compartir.</p>
+                        <p class="reto-facil"><strong>🎯 Mini reto:</strong> ¿Qué historia te gustaría escribir en la computadora?</p>
                         <button class="boton-escuchar" type="button">🔊 Escuchar explicación</button>
                         <p class="estado-lectura" role="status" aria-live="polite"></p>
                     </div>
@@ -2502,7 +2601,19 @@
                     <h2 id="titulo-mantenimiento">Mantenimiento de equipos de cómputo</h2>
                     <div class="explicacion-facil">
                         <p class="etiqueta-facil">🌟 En pocas palabras</p>
+                        <figure class="ilustracion-facil">
+                            <svg viewBox="0 0 160 160" role="img" aria-label="Computadora limpia protegida por un escudo">
+                                <circle cx="80" cy="80" r="72" fill="#dff7e9"/>
+                                <rect x="22" y="40" width="89" height="65" rx="8" fill="#354a75"/>
+                                <rect x="30" y="48" width="73" height="49" rx="4" fill="#d9f4ff"/>
+                                <path d="M60 106v12m-18 4h54" stroke="#354a75" stroke-width="7" stroke-linecap="round"/>
+                                <path d="M112 61l20 8v17c0 15-10 24-20 29-10-5-20-14-20-29V69z" fill="#f5c84c" stroke="#d69421" stroke-width="3"/>
+                                <path d="M102 85l7 7 14-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M39 31v-8m-7 4h14M75 30l3-7m-6 4 7 4" stroke="#40a978" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </figure>
                         <p class="resumen-facil">Mantener es cuidar la computadora para que siga funcionando, igual que cuidas tus juguetes. La limpiamos por fuera con cuidado y la protegemos de golpes, polvo y líquidos.</p>
+                        <p class="reto-facil"><strong>🎯 Mini reto:</strong> Nombra una forma segura de cuidar el teclado.</p>
                         <button class="boton-escuchar" type="button">🔊 Escuchar explicación</button>
                         <p class="estado-lectura" role="status" aria-live="polite"></p>
                     </div>
@@ -2752,7 +2863,22 @@
                     <h2 id="titulo-infraestructura">Establecer requisitos de infraestructura</h2>
                     <div class="explicacion-facil">
                         <p class="etiqueta-facil">🌟 En pocas palabras</p>
+                        <figure class="ilustracion-facil">
+                            <svg viewBox="0 0 160 160" role="img" aria-label="Internet conecta un router con computadoras y una impresora">
+                                <circle cx="80" cy="80" r="72" fill="#e1f3ff"/>
+                                <path d="M47 48a32 32 0 0 1 66 0" fill="none" stroke="#52a7dc" stroke-width="6" stroke-linecap="round"/>
+                                <path d="M58 48a21 21 0 0 1 44 0" fill="none" stroke="#52a7dc" stroke-width="5" stroke-linecap="round"/>
+                                <circle cx="80" cy="49" r="5" fill="#52a7dc"/>
+                                <rect x="57" y="65" width="46" height="28" rx="7" fill="#f3bd4d"/>
+                                <circle cx="70" cy="79" r="3" fill="#fff"/><circle cx="80" cy="79" r="3" fill="#fff"/><circle cx="90" cy="79" r="3" fill="#fff"/>
+                                <path d="M80 96v15M42 111h76M49 111v7m62-7v7" fill="none" stroke="#52758f" stroke-width="4" stroke-linecap="round"/>
+                                <rect x="25" y="119" width="36" height="23" rx="3" fill="#526b96"/>
+                                <rect x="99" y="119" width="36" height="23" rx="3" fill="#526b96"/>
+                                <path d="M34 126h18m-18 6h13m54-6h18m-18 6h13" stroke="#d9f4ff" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </figure>
                         <p class="resumen-facil">Es preparar un lugar para que las computadoras trabajen bien. Como en una sala de clases, hacen falta espacio, mesas, conexión a Internet y lugares seguros para los equipos.</p>
+                        <p class="reto-facil"><strong>🎯 Mini reto:</strong> ¿Qué aparato ayuda a conectar varios equipos a Internet?</p>
                         <button class="boton-escuchar" type="button">🔊 Escuchar explicación</button>
                         <p class="estado-lectura" role="status" aria-live="polite"></p>
                     </div>
@@ -2980,7 +3106,21 @@
                     <h2 id="titulo-configuracion">Configuración de equipos</h2>
                     <div class="explicacion-facil">
                         <p class="etiqueta-facil">🌟 En pocas palabras</p>
+                        <figure class="ilustracion-facil">
+                            <svg viewBox="0 0 160 160" role="img" aria-label="Computadora preparada y lista para usar">
+                                <circle cx="80" cy="80" r="72" fill="#f0e8ff"/>
+                                <rect x="25" y="36" width="105" height="72" rx="9" fill="#354a75"/>
+                                <rect x="33" y="44" width="89" height="55" rx="4" fill="#e5f7ff"/>
+                                <circle cx="56" cy="68" r="11" fill="#f3bd4d"/>
+                                <path d="M48 87c2-9 14-9 17 0" fill="#75c7a6"/>
+                                <path d="M77 62h33m-33 12h26" stroke="#96a7bf" stroke-width="5" stroke-linecap="round"/>
+                                <path d="M62 109v12m-20 5h66" stroke="#354a75" stroke-width="7" stroke-linecap="round"/>
+                                <circle cx="112" cy="105" r="22" fill="#53b889" stroke="#fff" stroke-width="4"/>
+                                <path d="M102 105l7 7 13-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </figure>
                         <p class="resumen-facil">Configurar es dejar la computadora lista para quien la va a usar: elegir el idioma y preparar los programas, como alistar una mochila para ir a clases. Las contraseñas son privadas: no las compartas.</p>
+                        <p class="reto-facil"><strong>🎯 Mini reto:</strong> ¿Qué idioma elegirías para usar tu computadora?</p>
                         <button class="boton-escuchar" type="button">🔊 Escuchar explicación</button>
                         <p class="estado-lectura" role="status" aria-live="polite"></p>
                     </div>
@@ -3104,7 +3244,21 @@
                     <h2 id="titulo-simuladores">Simulador de ensamble</h2>
                     <div class="explicacion-facil">
                         <p class="etiqueta-facil">🌟 Tu misión</p>
+                        <figure class="ilustracion-facil">
+                            <svg viewBox="0 0 160 160" role="img" aria-label="Dibujo de una computadora, un portátil y una impresora">
+                                <circle cx="80" cy="80" r="72" fill="#ffe7e8"/>
+                                <rect x="15" y="39" width="64" height="46" rx="5" fill="#354a75"/>
+                                <rect x="21" y="45" width="52" height="34" rx="3" fill="#d9f4ff"/>
+                                <path d="M43 85v10m-13 3h39" stroke="#354a75" stroke-width="5" stroke-linecap="round"/>
+                                <path d="M86 46h37a5 5 0 0 1 5 5v38H81V51a5 5 0 0 1 5-5z" fill="#596b91"/>
+                                <path d="M81 89h47l-8 9H88z" fill="#354a75"/>
+                                <rect x="45" y="108" width="73" height="32" rx="6" fill="#f3bd4d"/>
+                                <path d="M54 108v-9h54v9m-45 18h36m-36 6h25" fill="none" stroke="#a56c26" stroke-width="4" stroke-linecap="round"/>
+                                <circle cx="109" cy="116" r="3" fill="#fff"/>
+                            </svg>
+                        </figure>
                         <p class="resumen-facil">Explora las piezas de una computadora, un portátil y una impresora. ¡Puedes moverlas y aprender en 3D sin tocar equipos de verdad!</p>
+                        <p class="reto-facil"><strong>🎯 Mini reto:</strong> Encuentra en el simulador una pieza que ya conozcas.</p>
                         <button class="boton-escuchar" type="button">🔊 Escuchar explicación</button>
                         <p class="estado-lectura" role="status" aria-live="polite"></p>
                     </div>
